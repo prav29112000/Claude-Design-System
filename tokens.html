@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Component Design System — Design Tokens</title>
+<link rel="stylesheet" href="ds.css" />
+<link rel="stylesheet" href="ds-components.css" />
+<style>
+  /* token-page-only helpers */
+  .tk-arch { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 1px solid var(--border-default); border-radius: var(--radius-xl); overflow: hidden; margin: 16px 0; }
+  .tk-arch-col { padding: 20px; border-right: 1px solid var(--border-default); }
+  .tk-arch-col:last-child { border-right: none; }
+  .tk-arch-col h4 { font-size: 13px; font-weight: 800; color: var(--neutral-900); display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+  .tk-arch-col .num { width: 20px; height: 20px; border-radius: 50%; background: var(--primary-100); color: var(--primary-600); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .tk-arch-col p { font-size: 12.5px; color: var(--neutral-600); line-height: 1.5; margin-bottom: 10px; }
+  .tk-arch-col code { display: block; font-family: var(--font-family-mono, monospace); font-size: 11px; background: var(--neutral-900); color: #C7E0FF; padding: 8px 10px; border-radius: 7px; line-height: 1.7; }
+  @media (max-width:880px){ .tk-arch { grid-template-columns: 1fr; } .tk-arch-col { border-right: none; border-bottom: 1px solid var(--border-default); } }
+
+  /* spacing-in-context annotations */
+  .tk-anno { position: relative; }
+  .tk-dim { position: relative; display: flex; align-items: center; justify-content: center; }
+  .tk-dim-v { background: repeating-linear-gradient(180deg,#1B69EE,#1B69EE 2px,transparent 2px,transparent 4px); width: 2px; }
+  .tk-dim-label { position: absolute; background: #010715; color: #fff; font-size: 11px; font-weight: 800; font-family: var(--font-family-mono, monospace); padding: 2px 7px; border-radius: 5px; white-space: nowrap; z-index: 3; }
+  .tk-fill { background: rgba(27,105,238,0.12); outline: 1px dashed #1B69EE; }
+  .tk-mock { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-lg); }
+  .tk-mock-bar { height: 44px; background: #fff; border-bottom: 1px solid var(--border-default); display: flex; align-items: center; padding: 0 16px; font-size: 12px; font-weight: 800; color: var(--neutral-900); gap:8px;}
+  .tk-files { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width:880px){ .tk-files { grid-template-columns: 1fr; } }
+  .tk-file { display: flex; gap: 13px; align-items: flex-start; border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 16px; background:#fff; }
+  .tk-file-icon { width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--neutral-900); color: #C7E0FF; display: flex; align-items: center; justify-content: center; font-family: var(--font-family-mono, monospace); font-size: 11px; font-weight: 800; flex-shrink: 0; }
+  .tk-file-name { font-size: 14px; font-weight: 800; color: var(--neutral-900); }
+  .tk-file-desc { font-size: 12.5px; color: var(--neutral-600); line-height: 1.5; margin-top: 2px; }
+  .tk-codeblock { background: #0B1220; border-radius: var(--radius-lg); padding: 16px 18px; overflow-x: auto; margin: 12px 0; }
+  .tk-codeblock pre { font-family: var(--font-family-mono, monospace); font-size: 12px; line-height: 1.75; color: #C9D4E3; margin: 0; }
+  .tk-tok { color: #8FB7FF; } .tk-str { color: #9BE3B4; } .tk-cmt { color: #5B6A7D; } .tk-key { color: #E6B673; }
+</style>
+</head>
+<body>
+<div class="ds-shell">
+  <nav class="ds-nav">
+    <div class="ds-nav-brand">
+      <div class="ds-nav-mark">N</div>
+      <div class="ds-nav-brand-text">New Component<small>Design System</small></div>
+    </div>
+    <div class="ds-nav-ver">v1.0 · SellerApp dashboard</div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Reference</div>
+      <a href="#architecture" class="is-active"><span class="ms">data_object</span>Design Tokens</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Foundations</div>
+      <a href="index.html#overview"><span class="ms">deployed_code</span>Overview</a>
+      <a href="index.html#color"><span class="ms">palette</span>Color</a>
+      <a href="index.html#type"><span class="ms">text_fields</span>Typography</a>
+      <a href="index.html#spacing"><span class="ms">straighten</span>Spacing</a>
+      <a href="index.html#grid"><span class="ms">grid_view</span>Grid &amp; Layout</a>
+      <a href="index.html#elevation"><span class="ms">layers</span>Elevation</a>
+      <a href="index.html#radius"><span class="ms">rounded_corner</span>Radius</a>
+      <a href="index.html#icons"><span class="ms">interests</span>Iconography</a>
+      <a href="index.html#dataviz"><span class="ms">monitoring</span>Data Viz</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Components</div>
+      <a href="components.html#navigation"><span class="ms">menu</span>Navigation</a>
+      <a href="components.html#buttons"><span class="ms">smart_button</span>Buttons</a>
+      <a href="components.html#inputs"><span class="ms">edit_note</span>Inputs &amp; Forms</a>
+      <a href="components.html#cards"><span class="ms">dashboard</span>Cards</a>
+      <a href="components.html#tables"><span class="ms">table_rows</span>Tables</a>
+      <a href="components.html#badges"><span class="ms">sell</span>Badges &amp; Status</a>
+      <a href="components.html#tabs"><span class="ms">tab</span>Tabs</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Patterns</div>
+      <a href="patterns.html#charts"><span class="ms">bar_chart</span>Charts</a>
+      <a href="patterns.html#modals"><span class="ms">web_asset</span>Modals</a>
+      <a href="patterns.html#tooltips"><span class="ms">chat</span>Tooltips</a>
+      <a href="patterns.html#toasts"><span class="ms">notifications</span>Notifications</a>
+      <a href="patterns.html#empty"><span class="ms">inbox</span>Empty States</a>
+      <a href="patterns.html#states"><span class="ms">sync</span>Sync &amp; No-Data</a>
+      <a href="patterns.html#figma"><span class="ms">account_tree</span>Figma Hierarchy</a>
+    </div>
+  </nav>
+
+  <main class="ds-main">
+    <header class="ds-hero" id="architecture">
+      <div class="ds-hero-tag"><span class="ms" style="font-size:13px;">data_object</span> Tokenized</div>
+      <h1>Design Tokens</h1>
+      <p>The entire system as portable, named values — three tiers deep (primitive → semantic → component), exported as W3C-format JSON and CSS custom properties. One source of truth that feeds Figma variables, code, and this documentation.</p>
+      <div class="ds-hero-meta">
+        <div><b>200+</b> tokens</div>
+        <div><b>3</b> tiers</div>
+        <div><b>2</b> export formats</div>
+        <div><b>W3C</b> DTCG schema</div>
+      </div>
+    </header>
+
+    <div class="ds-body">
+
+      <!-- ARCHITECTURE -->
+      <section class="ds-section">
+        <div class="ds-section-kicker">Tokens 01</div>
+        <h2>Token Architecture</h2>
+        <p class="lead">Tokens reference other tokens, never raw values past the primitive tier. Change a primitive once and every semantic and component token downstream updates — that's what makes the system themeable.</p>
+        <div class="tk-arch">
+          <div class="tk-arch-col">
+            <h4><span class="num">1</span>Primitive</h4>
+            <p>Raw, context-free values. The full palette scales, the type ramp, the spacing units. Named by what they <em>are</em>.</p>
+            <code><span class="tk-tok">color.primary.600</span><br>= #084CC0<br><span class="tk-tok">spacing.24</span> = 24px</code>
+          </div>
+          <div class="tk-arch-col">
+            <h4><span class="num">2</span>Semantic</h4>
+            <p>Role aliases that point at primitives. Named by <em>job</em>. UI references these so intent survives a re-theme.</p>
+            <code><span class="tk-tok">color.action.primary-default</span><br>→ {color.primary.600}<br><span class="tk-tok">spacing.page-gutter</span> → {spacing.24}</code>
+          </div>
+          <div class="tk-arch-col">
+            <h4><span class="num">3</span>Component</h4>
+            <p>Per-component bindings to semantic tokens. The contract a component honours.</p>
+            <code><span class="tk-tok">button.primary-bg</span><br>→ {color.action.primary-default}<br><span class="tk-tok">card.radius</span> → {radius.xl}</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMATS -->
+      <section class="ds-section">
+        <div class="ds-section-kicker">Tokens 02</div>
+        <h2>Formats &amp; Naming</h2>
+        <p class="lead">Two exports, generated from the same source. Use the JSON to drive Figma variables / Style Dictionary; use the CSS for the web app.</p>
+        <div class="tk-files">
+          <div class="tk-file">
+            <div class="tk-file-icon">{ }</div>
+            <div><div class="tk-file-name">tokens.json</div><div class="tk-file-desc">W3C Design Tokens Community Group format — <span class="ds-inline-code">$type</span> / <span class="ds-inline-code">$value</span> with <span class="ds-inline-code">{alias}</span> references. Import into Figma (Variables / Tokens Studio) or Style Dictionary.</div></div>
+          </div>
+          <div class="tk-file">
+            <div class="tk-file-icon">CSS</div>
+            <div><div class="tk-file-name">tokens.css</div><div class="tk-file-desc">Flat <span class="ds-inline-code">:root</span> custom properties. Link it, then reference <span class="ds-inline-code">var(--color-primary-600)</span> anywhere. Semantic vars resolve through to primitives.</div></div>
+          </div>
+        </div>
+        <div class="ds-grid-2" style="align-items:start;">
+          <div>
+            <div class="ds-specimen-label" style="margin-bottom:6px;">JSON · primitive + alias</div>
+            <div class="tk-codeblock"><pre><span class="tk-cmt">// color/primary/600</span>
+<span class="tk-key">"600"</span>: { <span class="tk-key">"$value"</span>: <span class="tk-str">"#084CC0"</span> }
+
+<span class="tk-cmt">// semantic alias →</span>
+<span class="tk-key">"primary-default"</span>: {
+  <span class="tk-key">"$value"</span>: <span class="tk-str">"{color.primary.600}"</span>
+}</pre></div>
+          </div>
+          <div>
+            <div class="ds-specimen-label" style="margin-bottom:6px;">CSS · consume</div>
+            <div class="tk-codeblock"><pre><span class="tk-tok">.btn-primary</span> {
+  background: <span class="tk-str">var(--button-primary-bg)</span>;
+  border-radius: <span class="tk-str">var(--button-radius)</span>;
+  padding: <span class="tk-str">0 var(--spacing-16)</span>;
+  box-shadow: <span class="tk-str">var(--shadow-md)</span>;
+}</pre></div>
+          </div>
+        </div>
+        <table class="ds-table">
+          <thead><tr><th>Group</th><th>JSON path</th><th>CSS variable</th></tr></thead>
+          <tbody>
+            <tr><td>Color</td><td class="mono">color.{family}.{step}</td><td class="mono">--color-{family}-{step}</td></tr>
+            <tr><td>Semantic color</td><td class="mono">color.{role}.{prop}</td><td class="mono">--color-{role}-{prop}</td></tr>
+            <tr><td>Typography</td><td class="mono">typography.{style}</td><td class="mono">(applied as set)</td></tr>
+            <tr><td>Spacing</td><td class="mono">spacing.{n}</td><td class="mono">--spacing-{n}</td></tr>
+            <tr><td>Radius</td><td class="mono">radius.{size}</td><td class="mono">--radius-{size}</td></tr>
+            <tr><td>Elevation</td><td class="mono">shadow.{size}</td><td class="mono">--shadow-{size}</td></tr>
+            <tr><td>Component</td><td class="mono">component.{name}.{prop}</td><td class="mono">--{name}-{prop}</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SPACING IN CONTEXT -->
+      <section class="ds-section" id="spacing-context">
+        <div class="ds-section-kicker">Tokens 03</div>
+        <h2>Spacing in Context</h2>
+        <p class="lead">Every spacing token mapped to the exact element it governs in the dashboard. The canonical value is <span class="ds-inline-code">--spacing-page-gutter</span> = <b>24px</b> — the gap between the top navbar and the first component, and the padding on all sides of the content area.</p>
+
+        <div class="ds-subhead"><span class="ms">vertical_align_top</span>Navbar → content gap · <span style="color:var(--primary-600);">24px</span></div>
+        <div class="ds-canvas on-white">
+          <div class="tk-mock" style="overflow:hidden;">
+            <div class="tk-mock-bar"><span class="ms" style="font-size:16px;color:#1B69EE;">storefront</span>Amazon.com · top navbar</div>
+            <div style="background:var(--surface-canvas);position:relative;padding:24px;">
+              <div class="tk-dim-label" style="left:50%;top:0;transform:translate(-50%,-50%);">padding-top: var(--spacing-24) · 24px</div>
+              <div class="tk-fill" style="position:absolute;left:0;right:0;top:0;height:24px;"></div>
+              <div style="position:relative;z-index:2;background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-lg);padding:16px 18px;display:flex;align-items:center;gap:12px;">
+                <span class="c-status c-status-completed"><span class="c-status-dot"></span></span>
+                <div style="font-size:13px;font-weight:700;color:var(--neutral-900);">First content block sits 24px below the navbar</div>
+              </div>
+            </div>
+          </div>
+          <p class="ds-note" style="margin-top:12px;"><b>Token:</b> <span class="ds-inline-code">--spacing-page-gutter</span> → <span class="ds-inline-code">--spacing-24</span>. Applied as <span class="ds-inline-code">.dash-body { padding: 24px; }</span> — so the same 24px also governs left, right and bottom gutters.</p>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">grid_view</span>Grid gutter &amp; card padding</div>
+        <div class="ds-grid-2" style="align-items:start;">
+          <div class="ds-canvas on-white">
+            <div class="ds-specimen-label" style="margin-bottom:10px;">Card grid gutter · 12px <span class="ds-inline-code" style="margin-left:4px;">--spacing-grid-gutter</span></div>
+            <div style="display:flex;align-items:center;gap:0;">
+              <div style="flex:1;height:60px;background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-md);"></div>
+              <div class="tk-fill" style="width:12px;height:60px;position:relative;"><span class="tk-dim-label" style="left:50%;top:-12px;transform:translateX(-50%);">12</span></div>
+              <div style="flex:1;height:60px;background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-md);"></div>
+              <div class="tk-fill" style="width:12px;height:60px;"></div>
+              <div style="flex:1;height:60px;background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-md);"></div>
+            </div>
+          </div>
+          <div class="ds-canvas on-white">
+            <div class="ds-specimen-label" style="margin-bottom:10px;">Card padding · 16–20px <span class="ds-inline-code" style="margin-left:4px;">--card-padding</span></div>
+            <div style="background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-lg);position:relative;">
+              <div class="tk-fill" style="position:absolute;inset:0;border-radius:var(--radius-lg);"></div>
+              <div style="position:relative;margin:20px;background:#EBF2FF;border:1px dashed #1B69EE;border-radius:8px;height:56px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#084CC0;">content · 20px inset</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">straighten</span>Spacing token reference</div>
+        <table class="ds-table">
+          <thead><tr><th>Token</th><th>Value</th><th>Governs (exact element)</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">--spacing-page-gutter</td><td class="mono">24px</td><td>Navbar→content gap · <span class="ds-inline-code">.dash-body</span> padding (all sides)</td></tr>
+            <tr><td class="mono">--spacing-section-gap</td><td class="mono">32px</td><td>Vertical gap between major content blocks (checklist → insights → charts)</td></tr>
+            <tr><td class="mono">--spacing-card-padding-lg</td><td class="mono">20px</td><td>Summary cards, chart cards, modals, agency sections</td></tr>
+            <tr><td class="mono">--spacing-card-padding</td><td class="mono">16px</td><td>KPI tiles, list rows, stat cards</td></tr>
+            <tr><td class="mono">--spacing-grid-gutter</td><td class="mono">12px</td><td>KPI row gap, card grid gutters, agency grid</td></tr>
+            <tr><td class="mono">--spacing-control-gap</td><td class="mono">8px</td><td>Icon→label, button content, chip internals</td></tr>
+            <tr><td class="mono">--spacing-4</td><td class="mono">4px</td><td>Tight chip gaps, delta arrow→number</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- COVERAGE -->
+      <section class="ds-section">
+        <div class="ds-section-kicker">Tokens 04</div>
+        <h2>Coverage</h2>
+        <p class="lead">What the token set spans — every foundation plus per-component bindings.</p>
+        <table class="ds-table">
+          <thead><tr><th>Token group</th><th>Count</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Color — primitive</td><td class="mono">11 families</td><td>50–900 scales + accents &amp; data-viz</td></tr>
+            <tr><td>Color — semantic</td><td class="mono">30+</td><td>surface, border, text, action, overlay aliases</td></tr>
+            <tr><td>Typography</td><td class="mono">8 × 2 tiers</td><td>responsive composite tokens (expanded + medium)</td></tr>
+            <tr><td>Spacing</td><td class="mono">13 + 6</td><td>raw scale + semantic spacing roles</td></tr>
+            <tr><td>Radius</td><td class="mono">6</td><td>xs → full</td></tr>
+            <tr><td>Elevation</td><td class="mono">6</td><td>xs → xl + focus-ring</td></tr>
+            <tr><td>Sizing</td><td class="mono">9</td><td>icon, control, rail, topbar, avatar</td></tr>
+            <tr><td>Motion</td><td class="mono">7</td><td>5 durations + 2 easings</td></tr>
+            <tr><td>Breakpoints · Z-index</td><td class="mono">4 · 6</td><td>responsive + layering scale</td></tr>
+            <tr><td>Component</td><td class="mono">7 groups</td><td>button, input, card, badge, table, sidebar, tooltip</td></tr>
+          </tbody>
+        </table>
+        <div class="ds-callout"><span class="ms">download</span><p><b>Files</b> live alongside this page: <span class="ds-inline-code">tokens.json</span> and <span class="ds-inline-code">tokens.css</span>. I've also surfaced them as downloads in chat.</p></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>

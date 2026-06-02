@@ -1,0 +1,238 @@
+/* ============================================================================
+   NEW COMPONENT DESIGN SYSTEM — Design Tokens (CSS custom properties)
+   Standalone export. Drop into any project: `<link rel="stylesheet" href="tokens.css">`
+   then reference via var(--token-name). Generated from tokens.json.
+   ============================================================================ */
+:root {
+  /* ── Color · Primary ── */
+  --color-primary-50:  #F8FAFF;
+  --color-primary-100: #EBF2FF;
+  --color-primary-200: #C1D8FF;
+  --color-primary-300: #92BAFF;
+  --color-primary-400: #4F8BF5;
+  --color-primary-500: #1B69EE;
+  --color-primary-600: #084CC0;
+  --color-primary-700: #023A98;
+  --color-primary-800: #042E50;
+  --color-primary-900: #021B33;
+
+  /* ── Color · Neutral ── */
+  --color-neutral-0:   #FFFFFF;
+  --color-neutral-50:  #F5F7F9;
+  --color-neutral-100: #F0F2F4;
+  --color-neutral-200: #E9ECEF;
+  --color-neutral-300: #E1E8EF;
+  --color-neutral-400: #D5DBE1;
+  --color-neutral-500: #ADB5BD;
+  --color-neutral-600: #6C757D;
+  --color-neutral-700: #495057;
+  --color-neutral-800: #1E2A38;
+  --color-neutral-900: #010715;
+
+  /* ── Color · Semantic families ── */
+  --color-success-50:  #E3FCEE;
+  --color-success-100: #DBF5E0;
+  --color-success-500: #0AB253;
+  --color-success-600: #069745;
+  --color-success-700: #2C944A;
+  --color-warning-50:  #FFF8EB;
+  --color-warning-100: #FFF3D9;
+  --color-warning-200: #FFF1D4;
+  --color-warning-500: #E49B09;
+  --color-warning-600: #C08308;
+  --color-warning-700: #B5891E;
+  --color-error-50:  #FFF0F0;
+  --color-error-100: #FFE0E0;
+  --color-error-500: #EE6B6B;
+  --color-error-600: #D1242F;
+  --color-error-700: #C00814;
+  --color-info-50:  #EBF2FF;
+  --color-info-500: #1B69EE;
+  --color-info-600: #084CC0;
+
+  /* ── Color · Accents ── */
+  --color-accent-purple-50:  #F3E8FF;
+  --color-accent-purple-200: #D9C2FF;
+  --color-accent-purple-300: #BC93F7;
+  --color-accent-purple-600: #6E3DC7;
+  --color-accent-purple-700: #7E22CE;
+  --color-accent-orange-50:  #FFE5D3;
+  --color-accent-orange-600: #DE7A2C;
+  --color-accent-orange-700: #FF4800;
+
+  /* ── Color · Surface / Border / Text (semantic aliases) ── */
+  --color-surface-base:   var(--color-neutral-0);
+  --color-surface-canvas: var(--color-neutral-50);
+  --color-surface-subtle: var(--color-primary-50);
+  --color-surface-sunken: #FAFBFC;
+  --color-border-default: var(--color-neutral-300);
+  --color-border-strong:  var(--color-neutral-400);
+  --color-border-subtle:  var(--color-neutral-100);
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-body:    var(--color-neutral-700);
+  --color-text-muted:   var(--color-neutral-600);
+  --color-text-faint:   var(--color-neutral-500);
+  --color-text-link:    var(--color-primary-500);
+  --color-text-on-accent: var(--color-neutral-0);
+
+  /* ── Color · Action ── */
+  --color-action-primary-default: var(--color-primary-600);
+  --color-action-primary-hover:   var(--color-primary-700);
+  --color-action-primary-pressed: var(--color-primary-700);
+  --color-action-focus-ring: rgba(27,105,238,0.10);
+  --color-overlay-scrim: rgba(7,18,36,0.45);
+
+  /* ── Color · Data-viz ── */
+  --color-dataviz-series-1: #1B69EE;
+  --color-dataviz-series-2: #0AB253;
+  --color-dataviz-series-3: #E49B09;
+  --color-dataviz-series-4: #9A6FE0;
+  --color-dataviz-series-5: #F5B73D;
+  --color-dataviz-series-6: #EE6B6B;
+  --color-dataviz-funnel-light: #A6C8FA;
+  --color-dataviz-funnel-deep:  #0B57D0;
+  --color-dataviz-gridline:     #EEF1F4;
+  --color-dataviz-axis-label:   var(--color-neutral-500);
+
+  /* ── Typography · Families & weights ── */
+  --font-family-primary: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+  --font-family-icon: 'Material Symbols Rounded';
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* ── Typography · Sizes ── */
+  --font-size-10: 10px; --font-size-11: 11px; --font-size-12: 12px;
+  --font-size-13: 13px; --font-size-14: 14px; --font-size-15: 15px;
+  --font-size-16: 16px; --font-size-17: 17px; --font-size-18: 18px;
+  --font-size-20: 20px; --font-size-24: 24px; --font-size-28: 28px;
+  --font-size-32: 32px; --font-size-36: 36px; --font-size-40: 40px;
+  --line-height-normal: normal; --line-height-tight: 1.1; --line-height-snug: 1.3; --line-height-relaxed: 1.6;
+  --letter-spacing-tighter: -1px; --letter-spacing-tight: -0.5px; --letter-spacing-zero: 0; --letter-spacing-wide: 0.5px; --letter-spacing-wider: 0.7px;
+
+  /* ── Typography · Responsive type styles (size + weight per tier) ── */
+  /* Expanded screen (≥1100px) */
+  --type-exp-h1-size: 36px; --type-exp-h1-weight: 700;
+  --type-exp-h2-size: 24px; --type-exp-h2-weight: 700;
+  --type-exp-h3-size: 18px; --type-exp-h3-weight: 700;
+  --type-exp-h4-size: 16px; --type-exp-h4-weight: 700;
+  --type-exp-h5-size: 14px; --type-exp-h5-weight: 600;
+  --type-exp-h6-size: 12px; --type-exp-h6-weight: 600;
+  --type-exp-body-size: 14px; --type-exp-body-weight: 400;
+  --type-exp-info-size: 12px; --type-exp-info-weight: 400;
+  /* Medium screen (<1100px) */
+  --type-med-h1-size: 20px; --type-med-h1-weight: 700;
+  --type-med-h2-size: 18px; --type-med-h2-weight: 700;
+  --type-med-h3-size: 16px; --type-med-h3-weight: 600;
+  --type-med-h4-size: 14px; --type-med-h4-weight: 600;
+  --type-med-h5-size: 12px; --type-med-h5-weight: 600;
+  --type-med-h6-size: 10px; --type-med-h6-weight: 600;
+  --type-med-body-size: 12px; --type-med-body-weight: 400;
+  --type-med-info-size: 10px; --type-med-info-weight: 400;
+  /* Active tier — defaults to expanded; remapped at the breakpoint below */
+  --type-h1-size: var(--type-exp-h1-size); --type-h1-weight: var(--type-exp-h1-weight);
+  --type-h2-size: var(--type-exp-h2-size); --type-h2-weight: var(--type-exp-h2-weight);
+  --type-h3-size: var(--type-exp-h3-size); --type-h3-weight: var(--type-exp-h3-weight);
+  --type-h4-size: var(--type-exp-h4-size); --type-h4-weight: var(--type-exp-h4-weight);
+  --type-h5-size: var(--type-exp-h5-size); --type-h5-weight: var(--type-exp-h5-weight);
+  --type-h6-size: var(--type-exp-h6-size); --type-h6-weight: var(--type-exp-h6-weight);
+  --type-body-size: var(--type-exp-body-size); --type-body-weight: var(--type-exp-body-weight);
+  --type-info-size: var(--type-exp-info-size); --type-info-weight: var(--type-exp-info-weight);
+
+  /* ── Spacing (2px base) ── */
+  --spacing-2: 2px;   --spacing-4: 4px;   --spacing-8: 8px;   --spacing-12: 12px;
+  --spacing-16: 16px; --spacing-20: 20px; --spacing-24: 24px; --spacing-32: 32px;
+  --spacing-40: 40px; --spacing-48: 48px; --spacing-64: 64px; --spacing-80: 80px; --spacing-96: 96px;
+  /* Spacing · semantic */
+  --spacing-page-gutter: var(--spacing-24);   /* navbar→content gap + dash-body padding */
+  --spacing-card-padding: var(--spacing-16);
+  --spacing-card-padding-lg: var(--spacing-20);
+  --spacing-grid-gutter: var(--spacing-12);
+  --spacing-section-gap: var(--spacing-32);
+  --spacing-control-gap: var(--spacing-8);
+
+  /* ── Radius ── */
+  --radius-xs: 6px; --radius-sm: 8px; --radius-md: 10px;
+  --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
+
+  /* ── Elevation ── */
+  --shadow-xs: 0 1px 2px rgba(7,18,36,0.06);
+  --shadow-sm: 0 2px 8px rgba(7,18,36,0.06);
+  --shadow-md: 1px 6px 20px 0 rgba(4,46,80,0.08);
+  --shadow-lg: 0 14px 40px rgba(7,18,36,0.18);
+  --shadow-xl: 0 16px 36px rgba(7,18,36,0.18), 0 2px 8px rgba(7,18,36,0.06);
+  --shadow-focus-ring: 0 0 0 3px rgba(27,105,238,0.10);
+
+  /* ── Sizing ── */
+  --size-icon-sm: 16px; --size-icon-md: 20px; --size-icon-lg: 24px;
+  --size-control-sm: 34px; --size-control-md: 44px; --size-control-lg: 50px;
+  --size-sidebar-rail: 56px; --size-topbar: 50px; --size-avatar: 32px;
+
+  /* ── Breakpoints ── */
+  --breakpoint-tablet: 720px;
+  --breakpoint-laptop: 880px;
+  --breakpoint-desktop: 1100px;
+
+  /* ── Motion ── */
+  --duration-instant: 100ms; --duration-fast: 120ms; --duration-base: 150ms;
+  --duration-slow: 250ms; --duration-slower: 320ms;
+  --easing-standard: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --easing-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* ── Z-index ── */
+  --z-base: 0; --z-sticky: 10; --z-tooltip: 95; --z-backdrop: 99; --z-popover: 100; --z-panel: 999;
+
+  /* ── Component tokens ── */
+  --button-primary-bg: var(--color-action-primary-default);
+  --button-primary-bg-hover: var(--color-action-primary-hover);
+  --button-primary-fg: var(--color-text-on-accent);
+  --button-radius: var(--radius-md);
+  --input-bg: var(--color-surface-base);
+  --input-border: var(--color-border-strong);
+  --input-border-focus: var(--color-primary-500);
+  --input-radius: var(--radius-md);
+  --input-height: var(--size-control-md);
+  --card-bg: var(--color-surface-base);
+  --card-border: var(--color-border-default);
+  --card-radius: var(--radius-xl);
+  --card-padding: var(--spacing-card-padding-lg);
+  --card-shadow: var(--shadow-md);
+  --table-header-bg: var(--color-surface-subtle);
+  --table-header-fg: var(--color-primary-700);
+  --table-row-hover-bg: var(--color-surface-subtle);
+  --sidebar-width: var(--size-sidebar-rail);
+  --sidebar-item-active-bg: var(--color-primary-100);
+  --sidebar-item-active-fg: var(--color-primary-500);
+  --tooltip-bg: var(--color-neutral-900);
+  --tooltip-fg: var(--color-neutral-0);
+  --tooltip-radius: var(--radius-sm);
+  --toggle-track-off: var(--color-neutral-400);
+  --toggle-track-on: var(--color-primary-600);
+  --toggle-knob: var(--color-neutral-0);
+  --toggle-width: 38px;
+  --toggle-height: 22px;
+  --filterchip-bg: var(--color-neutral-100);
+  --filterchip-bg-active: var(--color-primary-100);
+  --filterchip-label: var(--color-neutral-600);
+  --filterchip-value: var(--color-neutral-900);
+  --filterchip-value-active: var(--color-primary-700);
+  --filterchip-radius: var(--radius-full);
+  --filterchip-height: 32px;
+}
+
+/* ── Responsive type tier swap: Medium screen below the desktop breakpoint ── */
+@media (max-width: 1099.98px) {
+  :root {
+    --type-h1-size: var(--type-med-h1-size); --type-h1-weight: var(--type-med-h1-weight);
+    --type-h2-size: var(--type-med-h2-size); --type-h2-weight: var(--type-med-h2-weight);
+    --type-h3-size: var(--type-med-h3-size); --type-h3-weight: var(--type-med-h3-weight);
+    --type-h4-size: var(--type-med-h4-size); --type-h4-weight: var(--type-med-h4-weight);
+    --type-h5-size: var(--type-med-h5-size); --type-h5-weight: var(--type-med-h5-weight);
+    --type-h6-size: var(--type-med-h6-size); --type-h6-weight: var(--type-med-h6-weight);
+    --type-body-size: var(--type-med-body-size); --type-body-weight: var(--type-med-body-weight);
+    --type-info-size: var(--type-med-info-size); --type-info-weight: var(--type-med-info-weight);
+  }
+}

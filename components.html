@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Component Design System — Components</title>
+<link rel="stylesheet" href="ds.css" />
+<link rel="stylesheet" href="ds-components.css" />
+</head>
+<body>
+<div class="ds-shell">
+  <nav class="ds-nav">
+    <div class="ds-nav-brand">
+      <div class="ds-nav-mark">N</div>
+      <div class="ds-nav-brand-text">New Component<small>Design System</small></div>
+    </div>
+    <div class="ds-nav-ver">v1.0 · SellerApp dashboard</div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Reference</div>
+      <a href="tokens.html#architecture"><span class="ms">data_object</span>Design Tokens</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Foundations</div>
+      <a href="index.html#overview"><span class="ms">deployed_code</span>Overview</a>
+      <a href="index.html#color"><span class="ms">palette</span>Color</a>
+      <a href="index.html#type"><span class="ms">text_fields</span>Typography</a>
+      <a href="index.html#spacing"><span class="ms">straighten</span>Spacing</a>
+      <a href="index.html#grid"><span class="ms">grid_view</span>Grid &amp; Layout</a>
+      <a href="index.html#elevation"><span class="ms">layers</span>Elevation</a>
+      <a href="index.html#radius"><span class="ms">rounded_corner</span>Radius</a>
+      <a href="index.html#icons"><span class="ms">interests</span>Iconography</a>
+      <a href="index.html#dataviz"><span class="ms">monitoring</span>Data Viz</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Components</div>
+      <a href="#navigation" class="is-active"><span class="ms">menu</span>Navigation</a>
+      <a href="#buttons"><span class="ms">smart_button</span>Buttons</a>
+      <a href="#inputs"><span class="ms">edit_note</span>Inputs &amp; Forms</a>
+      <a href="#cards"><span class="ms">dashboard</span>Cards</a>
+      <a href="#tables"><span class="ms">table_rows</span>Tables</a>
+      <a href="#badges"><span class="ms">sell</span>Badges &amp; Status</a>
+      <a href="#tabs"><span class="ms">tab</span>Tabs</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Patterns</div>
+      <a href="patterns.html#charts"><span class="ms">bar_chart</span>Charts</a>
+      <a href="patterns.html#modals"><span class="ms">web_asset</span>Modals</a>
+      <a href="patterns.html#tooltips"><span class="ms">chat</span>Tooltips</a>
+      <a href="patterns.html#toasts"><span class="ms">notifications</span>Notifications</a>
+      <a href="patterns.html#empty"><span class="ms">inbox</span>Empty States</a>
+      <a href="patterns.html#states"><span class="ms">sync</span>Sync &amp; No-Data</a>
+      <a href="patterns.html#figma"><span class="ms">account_tree</span>Figma Hierarchy</a>
+    </div>
+  </nav>
+
+  <main class="ds-main">
+    <header class="ds-hero">
+      <div class="ds-hero-tag"><span class="ms" style="font-size:13px;">widgets</span> Component Library</div>
+      <h1>Components</h1>
+      <p>Every interactive element from the SellerApp dashboard, documented with anatomy, variants, states, and sizes. Each specimen below is the live component — styled by the same tokens the product ships with.</p>
+    </header>
+
+    <div class="ds-body">
+
+      <!-- ===================== NAVIGATION ===================== -->
+      <section class="ds-section" id="navigation">
+        <div class="ds-section-kicker">Component 01</div>
+        <h2>Navigation</h2>
+        <p class="lead">A 56px icon rail anchors the left edge; a sticky top bar carries brand, geo/market context, search, notifications and profile. Breadcrumbs orient users inside deep flows.</p>
+
+        <div class="ds-subhead"><span class="ms">side_navigation</span>Sidebar — collapsed &amp; expanded</div>
+        <div class="ds-canvas">
+          <div class="ds-canvas-row" style="align-items:flex-start;gap:28px;">
+            <div class="ds-specimen">
+              <div class="c-sidenav">
+                <div class="c-sb-item is-active"><span class="ms ms-f">home</span></div>
+                <div class="c-sb-item"><span class="ms">monitoring</span></div>
+                <div class="c-sb-item"><span class="ms">campaign</span></div>
+                <div class="c-sb-item"><span class="ms">inventory_2</span></div>
+                <div class="c-sb-item"><span class="ms">settings</span></div>
+              </div>
+              <div class="ds-specimen-label">Collapsed · 56px</div>
+            </div>
+            <div class="ds-specimen">
+              <div class="c-sidenav is-expanded">
+                <div class="c-sb-item is-active"><span class="ms ms-f">home</span>Overview</div>
+                <div class="c-sb-item"><span class="ms">monitoring</span>Analytics</div>
+                <div class="c-sb-item"><span class="ms">campaign</span>Campaigns</div>
+                <div class="c-sb-item"><span class="ms">inventory_2</span>Inventory</div>
+                <div class="c-sb-item"><span class="ms">settings</span>Settings</div>
+              </div>
+              <div class="ds-specimen-label">Expanded · 200px</div>
+            </div>
+            <div class="ds-specimen">
+              <div class="c-sidenav is-expanded" style="width:200px;">
+                <div class="c-sb-item"><span class="ms">campaign</span>Campaigns</div>
+                <div style="padding:2px 0 2px 18px;display:flex;flex-direction:column;gap:2px;border-left:2px solid #E1E8EF;margin-left:18px;">
+                  <div class="c-sb-item is-active" style="height:34px;font-size:12px;">Sponsored Products</div>
+                  <div class="c-sb-item" style="height:34px;font-size:12px;">Sponsored Brands</div>
+                  <div class="c-sb-item" style="height:34px;font-size:12px;">Display</div>
+                </div>
+              </div>
+              <div class="ds-specimen-label">Nested / multi-level</div>
+            </div>
+          </div>
+        </div>
+        <p class="ds-note">States: <b>default</b> (grey 600), <b>hover</b> (neutral-100 bg), <b>active/selected</b> (primary-100 bg + primary-500 filled icon). Nested menus indent under a 2px guide line.</p>
+
+        <div class="ds-subhead"><span class="ms">top_panel_open</span>Top Navigation</div>
+        <div class="ds-canvas">
+          <div class="ds-canvas-col" style="gap:16px;">
+            <div class="c-topnav">
+              <div style="display:flex;align-items:center;gap:12px;"><div class="ds-nav-mark" style="width:26px;height:26px;font-size:13px;">S</div><b style="font-size:15px;">SellerApp</b></div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-topnav-search"><span class="ms">search</span><input placeholder="Search campaigns, products…" /></div>
+                <div class="c-iconbtn"><span class="ms">notifications</span><span class="c-iconbtn-badge"></span></div>
+                <div class="c-avatar">AS</div>
+              </div>
+            </div>
+            <div class="c-topnav">
+              <div class="ds-specimen-label" style="margin:0;">Search active — field focused, results panel anchored below</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="c-topnav-search" style="width:320px;"><span class="ms" style="color:#1B69EE;">search</span><input value="sponsored" style="border-color:#1B69EE;box-shadow:var(--focus-ring);" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ds-note">Variants: <b>Default</b> · <b>Search active</b> (field gains focus ring + dropdown) · <b>Notification open</b> (panel under bell, badge clears) · <b>Profile open</b> (avatar menu).</p>
+
+        <div class="ds-subhead"><span class="ms">chevron_right</span>Breadcrumbs</div>
+        <div class="ds-canvas on-white">
+          <div class="c-crumbs"><a href="#">Dashboard</a><span class="ms">chevron_right</span><a href="#">Campaigns</a><span class="ms">chevron_right</span><b>Sponsored Products</b></div>
+        </div>
+      </section>
+
+      <!-- ===================== BUTTONS ===================== -->
+      <section class="ds-section" id="buttons">
+        <div class="ds-section-kicker">Component 02</div>
+        <h2>Buttons</h2>
+        <p class="lead">Five variants cover the full hierarchy of actions. Primary fills with <span class="ds-inline-code">#084CC0</span>; all share 10px radius, 700 weight, and an 8px icon gap. Three sizes (S/M/L) plus icon-only.</p>
+
+        <div class="ds-subhead"><span class="ms">category</span>Variants</div>
+        <div class="ds-canvas">
+          <div class="ds-canvas-row">
+            <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-md">Primary</button><div class="ds-specimen-label">Primary</div></div>
+            <div class="ds-specimen"><button class="c-btn c-btn-secondary c-btn-md">Secondary</button><div class="ds-specimen-label">Secondary</div></div>
+            <div class="ds-specimen"><button class="c-btn c-btn-tertiary c-btn-md">Tertiary</button><div class="ds-specimen-label">Tertiary</div></div>
+            <div class="ds-specimen"><button class="c-btn c-btn-ghost c-btn-md">Ghost</button><div class="ds-specimen-label">Ghost</div></div>
+            <div class="ds-specimen"><button class="c-btn c-btn-destructive c-btn-md">Delete</button><div class="ds-specimen-label">Destructive</div></div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">toggle_on</span>States — Primary</div>
+        <div class="ds-canvas">
+          <div class="ds-canvas-row">
+            <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-md">Default</button><div class="ds-specimen-label">Default</div></div>
+            <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-md" style="background:#023A98;">Hover</button><div class="ds-specimen-label">Hover</div></div>
+            <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-md" style="background:#023A98;box-shadow:inset 0 2px 4px rgba(0,0,0,.18);">Pressed</button><div class="ds-specimen-label">Pressed</div></div>
+            <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-md" style="box-shadow:var(--focus-ring);">Focused</button><div class="ds-specimen-label">Focused</div></div>
+            <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-md" disabled>Disabled</button><div class="ds-specimen-label">Disabled</div></div>
+            <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-md c-btn-loading">Loading</button><div class="ds-specimen-label">Loading</div></div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">format_shapes</span>Icons &amp; Sizes</div>
+        <div class="ds-grid-2">
+          <div class="ds-canvas">
+            <div class="ds-canvas-row">
+              <button class="c-btn c-btn-primary c-btn-md"><span class="ms">add</span>Icon left</button>
+              <button class="c-btn c-btn-primary c-btn-md">Icon right<span class="ms">arrow_forward</span></button>
+              <button class="c-btn c-btn-primary c-btn-md c-btn-icon"><span class="ms">add</span></button>
+              <button class="c-btn c-btn-tertiary c-btn-md c-btn-icon"><span class="ms">more_horiz</span></button>
+            </div>
+          </div>
+          <div class="ds-canvas">
+            <div class="ds-canvas-row" style="align-items:center;">
+              <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-sm">Small</button><div class="ds-specimen-label">34px</div></div>
+              <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-md">Medium</button><div class="ds-specimen-label">42px</div></div>
+              <div class="ds-specimen"><button class="c-btn c-btn-primary c-btn-lg">Large</button><div class="ds-specimen-label">46px</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-do-dont">
+          <div class="ds-dd ds-dd-do"><div class="ds-dd-head"><span class="ms">check_circle</span>Do</div><p>One primary button per view. Pair it with a tertiary/ghost for the secondary action.</p></div>
+          <div class="ds-dd ds-dd-dont"><div class="ds-dd-head"><span class="ms">cancel</span>Don't</div><p>Stack two filled primaries side by side, or use destructive red for routine actions.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================== INPUTS ===================== -->
+      <section class="ds-section" id="inputs">
+        <div class="ds-section-kicker">Component 03</div>
+        <h2>Inputs &amp; Forms</h2>
+        <p class="lead">Form controls share a 1px border, 10px radius, and the brand focus ring. Labels are 11px uppercase. Three sizes match the button scale.</p>
+
+        <div class="ds-subhead"><span class="ms">edit</span>Text Field — states</div>
+        <div class="ds-canvas">
+          <div class="ds-grid-3">
+            <div class="c-field"><label class="c-label">Empty</label><input class="c-input c-input-md" placeholder="you@brand.com" /></div>
+            <div class="c-field"><label class="c-label">Filled</label><input class="c-input c-input-md" value="aanya@asaicookware.com" /></div>
+            <div class="c-field"><label class="c-label">Focus</label><input class="c-input c-input-md" value="aanya@asai" style="border-color:#1B69EE;box-shadow:var(--focus-ring);" /></div>
+            <div class="c-field"><label class="c-label">Error</label><input class="c-input c-input-md c-input-error" value="not-an-email" /><div class="c-hint c-hint-error"><span class="ms">error</span>Enter a valid email</div></div>
+            <div class="c-field"><label class="c-label">Success</label><input class="c-input c-input-md c-input-success" value="aanya@asaicookware.com" /><div class="c-hint c-hint-success"><span class="ms">check_circle</span>Looks good</div></div>
+            <div class="c-field"><label class="c-label">Disabled</label><input class="c-input c-input-md" value="Locked field" disabled /></div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">height</span>Sizes &amp; Search</div>
+        <div class="ds-grid-2">
+          <div class="ds-canvas">
+            <div class="ds-canvas-col">
+              <input class="c-input c-input-sm" placeholder="Small · 36px" />
+              <input class="c-input c-input-md" placeholder="Medium · 44px" />
+              <input class="c-input c-input-lg" placeholder="Large · 50px" />
+            </div>
+          </div>
+          <div class="ds-canvas">
+            <div class="ds-canvas-col">
+              <div class="c-input-wrap"><span class="ms c-input-icon">search</span><input class="c-input c-input-md" placeholder="Search brands…" /></div>
+              <select class="c-input c-input-md c-select"><option>Amazon · India</option><option>Flipkart · India</option><option>Amazon · US</option></select>
+              <div class="c-input-wrap"><span class="ms c-input-icon">calendar_today</span><input class="c-input c-input-md" value="May 18 – May 31, 2026" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">filter_list</span>Filter Chip</div>
+        <p class="ds-note">A compact dropdown filter shown as a pill — muted <b>label:</b> + bold <b>value</b> + caret. Default value reads "None"; once a filter is applied the chip turns active (primary tint) and can show a count. Used in toolbar filter rows above tables.</p>
+        <div class="ds-canvas">
+          <div class="ds-canvas-row">
+            <span class="c-filterchip"><span class="c-filterchip-label">Status:</span><span class="c-filterchip-value">None</span><span class="ms c-filterchip-icon">filter_list</span></span>
+            <span class="c-filterchip"><span class="c-filterchip-label">Type:</span><span class="c-filterchip-value">None</span><span class="ms c-filterchip-icon">filter_list</span></span>
+            <span class="c-filterchip is-active"><span class="c-filterchip-label">Serving Status:</span><span class="c-filterchip-value">Delivering</span><span class="c-filterchip-count">1</span><span class="ms c-filterchip-icon">expand_more</span></span>
+            <span class="c-filterchip is-active"><span class="c-filterchip-label">Portfolio:</span><span class="c-filterchip-value">2 selected</span><span class="c-filterchip-count">2</span><span class="ms c-filterchip-icon">expand_more</span></span>
+          </div>
+        </div>
+        <table class="ds-table">
+          <thead><tr><th>State</th><th>Treatment</th></tr></thead>
+          <tbody>
+            <tr><td><b>Default (empty)</b></td><td>neutral-100 bg, value "None" or label only, funnel icon</td></tr>
+            <tr><td><b>Hover</b></td><td>bg darkens to <span class="ds-inline-code">#E7EBEF</span></td></tr>
+            <tr><td><b>Active (applied)</b></td><td>primary-100 bg + primary-200 border, label:value primary-700, blue funnel, optional count badge</td></tr>
+            <tr><td><b>Open</b></td><td>dropdown panel anchored below; selected option highlighted <span class="ds-inline-code">#C9DEFF</span></td></tr>
+          </tbody>
+        </table>
+        <div class="ds-specimen-label" style="margin:6px 0 8px;">States — default · active · open</div>
+        <div class="ds-canvas">
+          <div class="ds-canvas-row" style="align-items:flex-start;gap:28px;">
+            <span class="c-filterchip"><span class="c-filterchip-label">Type</span><span class="ms c-filterchip-icon">filter_list</span></span>
+            <span class="c-filterchip is-active"><span class="c-filterchip-label">Ad Type:</span><span class="c-filterchip-value">Sponsored Products</span><span class="ms c-filterchip-icon">filter_list</span></span>
+            <div class="ds-specimen">
+              <span class="c-filterchip is-active"><span class="c-filterchip-label">Ad Type:</span><span class="c-filterchip-value">Sponsored Products</span><span class="ms c-filterchip-icon">filter_list</span></span>
+              <div class="c-filter-menu">
+                <div class="c-filter-opt is-selected">Sponsored Products</div>
+                <div class="c-filter-opt">Sponsored Brands</div>
+                <div class="c-filter-opt">Sponsored Display</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">toggle_on</span>Toggle Switch</div>
+        <p class="ds-note">Binary on/off control. Off = neutral-400 track; on = primary-600 track with the knob sliding right. Two sizes. Used standalone and inside table rows (see Tables → Variation B).</p>
+        <div class="ds-canvas">
+          <div class="ds-canvas-row" style="gap:26px;align-items:center;">
+            <div class="ds-specimen"><button class="c-toggle is-on"><span class="c-toggle-knob"></span></button><div class="ds-specimen-label">On · md</div></div>
+            <div class="ds-specimen"><button class="c-toggle"><span class="c-toggle-knob"></span></button><div class="ds-specimen-label">Off · md</div></div>
+            <div class="ds-specimen"><button class="c-toggle c-toggle-sm is-on"><span class="c-toggle-knob"></span></button><div class="ds-specimen-label">On · sm</div></div>
+            <div class="ds-specimen"><button class="c-toggle c-toggle-sm"><span class="c-toggle-knob"></span></button><div class="ds-specimen-label">Off · sm</div></div>
+            <div class="ds-specimen"><button class="c-toggle is-on is-disabled"><span class="c-toggle-knob"></span></button><div class="ds-specimen-label">Disabled</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CARDS ===================== -->
+      <section class="ds-section" id="cards">
+        <div class="ds-section-kicker">Component 04</div>
+        <h2>Cards</h2>
+        <p class="lead">Cards are the backbone of the dashboard. All sit on white with a 1px <span class="ds-inline-code">#E1E8EF</span> border and 12–16px radius. Seven archetypes carry different jobs: <b>KPI</b>, <b>Metric</b>, <b>Summary</b> (clickable &amp; static), <b>Insight</b>, <b>Feature</b>, and <b>Use-case</b>.</p>
+
+        <div class="ds-subhead"><span class="ms">lightbulb</span>Insight Card</div>
+        <div class="ds-grid-3" style="align-items:start;">
+          <div class="c-insight">
+            <div class="c-insight-icon"><span class="ms ms-f">lightbulb</span></div>
+            <div><div class="c-insight-title">Bid opportunity</div><div class="c-insight-body">3 keywords are converting above target. Raising bids 15% could capture ~40 more orders/week.</div></div>
+          </div>
+        </div>
+        <p class="ds-note"><b>Summary archetypes</b> come in two interaction models — documented next. Beyond KPI/metric/insight, the dashboard also ships <b>Feature</b> and <b>Use-case</b> cards (below).</p>
+
+        <div class="ds-subhead"><span class="ms">touch_app</span>Summary Card — clickable vs. non-clickable</div>
+        <p class="ds-note">Two summary-card models. <b>Variant A (clickable)</b> is an embedded 4-up strip where each cell selects a metric and drives the chart below — cells show a hover tint and a 3px inset underline when active, plus a corner arrow affordance. <b>Variant B (non-clickable)</b> is a standalone tile with a coloured top accent bar and a trend delta — purely a readout, no pointer.</p>
+        <div class="ds-specimen-label" style="margin:6px 0 8px;">Variant A · clickable strip (active = Ad Spend)</div>
+        <div class="ds-canvas">
+          <div class="c-sum-strip">
+            <div class="c-sum-cell is-active">
+              <div class="c-sum-cell-head"><span class="c-sum-cell-label">Ad Spend</span><span class="ms c-sum-cell-arrow">arrow_outward</span></div>
+              <div class="c-sum-cell-value-row"><span class="c-sum-cell-value">₹200.94K</span><span class="c-sum-cell-delta c-kpi-up"><span class="ms">arrow_upward</span>74.62%</span></div>
+              <div class="c-sum-cell-sub">Compared to Apr 14 – Apr 27: ₹115.07K</div>
+            </div>
+            <div class="c-sum-cell">
+              <div class="c-sum-cell-head"><span class="c-sum-cell-label">Impressions</span><span class="ms c-sum-cell-arrow">arrow_outward</span></div>
+              <div class="c-sum-cell-value-row"><span class="c-sum-cell-value">4.67M</span><span class="c-sum-cell-delta c-kpi-up"><span class="ms">arrow_upward</span>116.72%</span></div>
+              <div class="c-sum-cell-sub">Compared to Apr 14 – Apr 27: 2.15M</div>
+            </div>
+            <div class="c-sum-cell">
+              <div class="c-sum-cell-head"><span class="c-sum-cell-label">ACoS</span><span class="ms c-sum-cell-arrow">arrow_outward</span></div>
+              <div class="c-sum-cell-value-row"><span class="c-sum-cell-value">44.15%</span><span class="c-sum-cell-delta c-kpi-down"><span class="ms">arrow_downward</span>27.02%</span></div>
+              <div class="c-sum-cell-sub">Compared to Apr 14 – Apr 27: 60.49%</div>
+            </div>
+            <div class="c-sum-cell">
+              <div class="c-sum-cell-head"><span class="c-sum-cell-label">Ad Revenue</span><span class="ms c-sum-cell-arrow">arrow_outward</span></div>
+              <div class="c-sum-cell-value-row"><span class="c-sum-cell-value">₹455.18K</span><span class="c-sum-cell-delta c-kpi-up"><span class="ms">arrow_upward</span>139.29%</span></div>
+              <div class="c-sum-cell-sub">Compared to Apr 14 – Apr 27: ₹190.22K</div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-specimen-label" style="margin:6px 0 8px;">Variant B · non-clickable accent tiles</div>
+        <div class="ds-canvas">
+          <div class="ds-grid-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+            <div class="c-sum-static"><div class="c-sum-static-accent" style="background:#1B69EE;"></div><div class="c-sum-static-label">Total Sales</div><div class="c-sum-static-value">₹4.2L</div><div class="c-sum-static-change c-kpi-up"><span class="ms">trending_up</span>+12.3%</div></div>
+            <div class="c-sum-static"><div class="c-sum-static-accent" style="background:#FF8A3D;"></div><div class="c-sum-static-label">Ad Spend</div><div class="c-sum-static-value">₹48.5K</div><div class="c-sum-static-change c-kpi-down"><span class="ms">trending_down</span>-3.1%</div></div>
+            <div class="c-sum-static"><div class="c-sum-static-accent" style="background:#E94FA1;"></div><div class="c-sum-static-label">ACoS</div><div class="c-sum-static-value">11.5%</div><div class="c-sum-static-change c-kpi-up"><span class="ms">trending_up</span>+0.8%</div></div>
+            <div class="c-sum-static"><div class="c-sum-static-accent" style="background:#5BBF6A;"></div><div class="c-sum-static-label">Orders</div><div class="c-sum-static-value">1,247</div><div class="c-sum-static-change c-kpi-up"><span class="ms">trending_up</span>+8.6%</div></div>
+          </div>
+        </div>
+        <div class="ds-do-dont">
+          <div class="ds-dd ds-dd-do"><div class="ds-dd-head"><span class="ms">check_circle</span>When to use</div><p><b>Clickable strip</b> when the cards drive a linked chart or detail view. <b>Accent tiles</b> for a static scorecard with no drill-down.</p></div>
+          <div class="ds-dd ds-dd-dont"><div class="ds-dd-head"><span class="ms">cancel</span>Don't</div><p>Give accent tiles a hover/active style (implies clickability), or omit the arrow affordance on a clickable strip.</p></div>
+        </div>
+
+        <div class="ds-specimen-label" style="margin:6px 0 8px;">Variant C · clickable strip with inline action link (Sales)</div>
+        <p class="ds-note">When a metric needs an input before it can compute (e.g. Net Profit needs COGS), the cell carries a <b>warning glyph</b> and an inline <b>link button</b> in its compare line ("Enter COGS"). On the Sales strip the active cell uses the <b>green</b> accent (success family) to match the sales chart series.</p>
+        <div class="ds-canvas">
+          <div class="c-sum-strip">
+            <div class="c-sum-cell">
+              <div class="c-sum-cell-head"><span class="c-sum-cell-label">Total Revenue</span><span class="ms" style="font-size:16px;color:#ADB5BD;">info</span></div>
+              <div class="c-sum-cell-value-row"><span class="c-sum-cell-value">₹142.84K</span><span class="c-sum-cell-delta c-kpi-down"><span class="ms">arrow_downward</span>19.71%</span></div>
+              <div class="c-sum-cell-sub">Compared to: 14-04-2026 – 27-04-2026</div>
+            </div>
+            <div class="c-sum-cell is-active-green">
+              <div class="c-sum-cell-head"><span class="c-sum-cell-label">Net Profit</span><span class="ms c-sum-cell-warn">warning</span></div>
+              <div class="c-sum-cell-value-row"><span class="c-sum-cell-value">₹73.22K</span><span class="c-sum-cell-delta c-kpi-down"><span class="ms">arrow_downward</span>11.43%</span></div>
+              <div class="c-sum-cell-sub">Compared to: 14-04-2026 – 27-04-2026 · <span class="c-sum-cell-link">Enter COGS</span></div>
+            </div>
+            <div class="c-sum-cell">
+              <div class="c-sum-cell-head"><span class="c-sum-cell-label">Ad Revenue</span><span class="ms" style="font-size:16px;color:#ADB5BD;">info</span></div>
+              <div class="c-sum-cell-value-row"><span class="c-sum-cell-value">₹80.36K</span><span class="c-sum-cell-delta c-kpi-down"><span class="ms">arrow_downward</span>30.18%</span></div>
+              <div class="c-sum-cell-sub">Compared to: 14-04-2026 – 27-04-2026</div>
+            </div>
+            <div class="c-sum-cell">
+              <div class="c-sum-cell-head"><span class="c-sum-cell-label">Ad Spend</span><span class="ms" style="font-size:16px;color:#ADB5BD;">info</span></div>
+              <div class="c-sum-cell-value-row"><span class="c-sum-cell-value">₹57.61K</span><span class="c-sum-cell-delta c-kpi-down"><span class="ms">arrow_downward</span>29.97%</span></div>
+              <div class="c-sum-cell-sub">Compared to: 14-04-2026 – 27-04-2026</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-specimen-label" style="margin:6px 0 8px;">Variant D · heading + value only (no delta / comparison)</div>
+        <p class="ds-note">A plain readout — just the metric heading and its number. No delta, no arrow next to the value, no "compared to" line. Use when the summary pairs two input metrics (heading + data) where a prior-period trend isn't meaningful.</p>
+        <div class="ds-canvas">
+          <div class="c-sum-strip">
+            <div class="c-sum-cell is-active"><div class="c-sum-cell-head"><span class="c-sum-cell-label">Ad Spend</span></div><div class="c-sum-cell-value-row"><span class="c-sum-cell-value">₹200.94K</span></div></div>
+            <div class="c-sum-cell"><div class="c-sum-cell-head"><span class="c-sum-cell-label">Impressions</span></div><div class="c-sum-cell-value-row"><span class="c-sum-cell-value">4.67M</span></div></div>
+            <div class="c-sum-cell"><div class="c-sum-cell-head"><span class="c-sum-cell-label">ACoS</span></div><div class="c-sum-cell-value-row"><span class="c-sum-cell-value">44.15%</span></div></div>
+            <div class="c-sum-cell"><div class="c-sum-cell-head"><span class="c-sum-cell-label">Ad Revenue</span></div><div class="c-sum-cell-value-row"><span class="c-sum-cell-value">₹455.18K</span></div></div>
+          </div>
+        </div>
+
+        <div class="ds-specimen-label" style="margin:6px 0 8px;">Variant E · stat tiles (no accent bar · no delta)</div>
+        <p class="ds-note">Plain readout tiles — uppercase label + value, with the top accent bar and trend delta both removed. Supports an inline action link (e.g. "Manage Profiles") or a non-numeric value (flags, avatars). Use for status / inventory summaries where a trend isn't relevant.</p>
+        <div class="ds-canvas">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+            <div class="c-sum-static" style="overflow:visible;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;"><div class="c-sum-static-label" style="margin-bottom:0;font-size:14px;font-weight:600;color:#495057;text-transform:none;letter-spacing:normal;">Active</div><span style="font-size:13px;font-weight:700;color:#1B69EE;display:inline-flex;align-items:center;gap:3px;cursor:pointer;">Manage Profiles<span class="ms" style="font-size:14px;">arrow_outward</span></span></div>
+              <div class="c-sum-static-value">13</div>
+            </div>
+            <div class="c-sum-static">
+              <div class="c-sum-static-label" style="font-size:14px;font-weight:600;color:#495057;text-transform:none;letter-spacing:normal;">Syncing</div>
+              <div class="c-sum-static-value">0</div>
+            </div>
+            <div class="c-sum-static">
+              <div class="c-sum-static-label" style="font-size:14px;font-weight:600;color:#495057;text-transform:none;letter-spacing:normal;">Geographies Active</div>
+              <div class="c-sum-static-value" style="font-size:22px;">🇮🇳 🇺🇸</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">extension</span>Feature Card</div>
+        <p class="ds-note">Product-module tiles used on home &amp; discovery surfaces. Icon + title in the header, a 1–2 line description, and a bottom-right <b>Explore</b> link. Whole card is clickable; hover lifts the border to primary-200.</p>
+        <div class="ds-canvas">
+          <div class="c-feat-grid">
+            <div class="c-feat-card">
+              <div class="c-feat-head"><span class="c-feat-icon"><span class="ms">key</span></span><span class="c-feat-name">Keyword Research</span></div>
+              <div class="c-feat-desc">Discover relevant keywords for your product listing, maximize product visibility</div>
+              <span class="c-feat-link">Explore<span class="ms">arrow_outward</span></span>
+            </div>
+            <div class="c-feat-card">
+              <div class="c-feat-head"><span class="c-feat-icon"><span class="ms">fact_check</span></span><span class="c-feat-name">Account Audit</span></div>
+              <div class="c-feat-desc">SellerApp's Audit provides in-depth data and insights about your Amazon Business</div>
+              <span class="c-feat-link">Explore<span class="ms">arrow_outward</span></span>
+            </div>
+            <div class="c-feat-card">
+              <div class="c-feat-head"><span class="c-feat-icon"><span class="ms">receipt_long</span></span><span class="c-feat-name">Refund Analyzer</span></div>
+              <div class="c-feat-desc">Amazon Auditing Software and reimbursement solution for sellers worldwide</div>
+              <span class="c-feat-link">Explore<span class="ms">arrow_outward</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">lightbulb</span>Use-Case Card</div>
+        <p class="ds-note">Horizontal icon + body layout for "what you can do" lists. Lighter than a feature card — no CTA link — used in onboarding and guidance sections.</p>
+        <div class="ds-canvas">
+          <div class="c-uc-grid">
+            <div class="c-uc-card"><span class="c-uc-icon"><span class="ms">trending_up</span></span><div class="c-uc-body"><div class="c-uc-title">Scale winning campaigns</div><div class="c-uc-desc">Spot high-RoAS keywords and raise bids before competitors do.</div></div></div>
+            <div class="c-uc-card"><span class="c-uc-icon"><span class="ms">savings</span></span><div class="c-uc-body"><div class="c-uc-title">Cut wasted spend</div><div class="c-uc-desc">Surface zero-conversion terms and pause them automatically.</div></div></div>
+            <div class="c-uc-card"><span class="c-uc-icon"><span class="ms">inventory</span></span><div class="c-uc-body"><div class="c-uc-title">Stay in stock</div><div class="c-uc-desc">Forecast demand so best-sellers never run dry mid-campaign.</div></div></div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">splitscreen</span>Selection Card</div>
+        <p class="ds-note">Side-by-side option cards used when a user must choose between two paths (e.g. Budget Level vs Bid Level). Title + description up top, a divider, a thumbs-up rationale ("Ideal for…"), and a primary <b>Create Now</b> CTA per card. Whole card hover-lifts.</p>
+        <div class="ds-canvas">
+          <div class="c-sel-grid">
+            <div class="c-sel-card">
+              <div class="c-sel-title">Budget Level</div>
+              <div class="c-sel-desc">Control your daily spend by setting different budget limits for specific times of the day.</div>
+              <div class="c-sel-divider"></div>
+              <div class="c-sel-rationale"><span class="ms ms-f">thumb_up</span>Ideal for advertisers who want to avoid early budget exhaustion and ensure consistent ad delivery throughout the day.</div>
+              <button class="c-btn c-btn-primary c-btn-md">Create Now<span class="ms">chevron_right</span></button>
+            </div>
+            <div class="c-sel-card">
+              <div class="c-sel-title">Bid Level</div>
+              <div class="c-sel-desc">Adjust your bids based on the time of day to boost visibility when shoppers are most likely to convert.</div>
+              <div class="c-sel-divider"></div>
+              <div class="c-sel-rationale"><span class="ms ms-f">thumb_up</span>Ideal for performance-focused advertisers aiming to maximize ROI by bidding more aggressively during high-conversion windows.</div>
+              <button class="c-btn c-btn-primary c-btn-md">Create Now<span class="ms">chevron_right</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TABLES ===================== -->
+      <section class="ds-section" id="tables">
+        <div class="ds-section-kicker">Component 05</div>
+        <h2>Tables</h2>
+        <p class="lead">Data tables use a tinted gradient header with uppercase 11px primary-700 labels, 13px body rows, and a subtle row-hover. Supports sort, filter, selection, expansion, plus empty &amp; loading states. <b>Two variations:</b> A — standard, B — with a per-row toggle.</p>
+        <div class="ds-subhead"><span class="ms">table_rows</span>Variation A — standard</div>
+        <div class="ds-canvas">
+          <table class="c-table">
+            <thead>
+              <tr>
+                <th style="width:36px;"><span class="c-table-checkbox is-checked"><span class="ms">check</span></span></th>
+                <th>Brand <span class="ms">unfold_more</span></th>
+                <th>Marketplace</th>
+                <th>Status</th>
+                <th>Ad Spend <span class="ms">arrow_downward</span></th>
+                <th>RoAS</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="c-table-checkbox is-checked"><span class="ms">check</span></span></td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:22px;height:22px;border-radius:6px;background:#EBF2FF;color:#1B69EE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">A</div>Asai Cookware</div></td>
+                <td>Amazon · IN</td>
+                <td><span class="c-status c-status-active"><span class="c-status-dot"></span>Live</span></td>
+                <td class="mono">₹282.73k</td>
+                <td class="mono">3.31</td>
+                <td style="text-align:right;"><button class="c-btn c-btn-tertiary c-btn-sm c-btn-icon"><span class="ms">edit</span></button></td>
+              </tr>
+              <tr>
+                <td><span class="c-table-checkbox"></span></td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:22px;height:22px;border-radius:6px;background:#F3E8FF;color:#7E22CE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">N</div>Nova Home</div></td>
+                <td>Flipkart · IN</td>
+                <td><span class="c-status c-status-progress"><span class="c-status-dot"></span>Syncing</span></td>
+                <td class="mono">₹141.02k</td>
+                <td class="mono">2.78</td>
+                <td style="text-align:right;"><button class="c-btn c-btn-tertiary c-btn-sm c-btn-icon"><span class="ms">edit</span></button></td>
+              </tr>
+              <tr>
+                <td><span class="c-table-checkbox"></span></td>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:22px;height:22px;border-radius:6px;background:#FFE5D3;color:#DE7A2C;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">K</div>Kettle &amp; Co</div></td>
+                <td>Amazon · US</td>
+                <td><span class="c-status c-status-pending"><span class="c-status-dot"></span>Pending</span></td>
+                <td class="mono">—</td>
+                <td class="mono">—</td>
+                <td style="text-align:right;"><button class="c-btn c-btn-tertiary c-btn-sm c-btn-icon"><span class="ms">edit</span></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <table class="ds-table">
+          <thead><tr><th>Variant</th><th>Behaviour</th></tr></thead>
+          <tbody>
+            <tr><td><b>Sortable</b></td><td>Header shows <span class="ds-inline-code">unfold_more</span>; active sort column shows directional arrow</td></tr>
+            <tr><td><b>Filterable</b></td><td>Toolbar above table with search + filter button (see Agency view)</td></tr>
+            <tr><td><b>Selectable</b></td><td>Leading checkbox column; header checkbox selects all</td></tr>
+            <tr><td><b>Expandable</b></td><td>Row chevron reveals nested detail panel</td></tr>
+            <tr><td><b>Empty / Loading</b></td><td>Replace tbody with empty-state row or shimmer skeleton rows</td></tr>
+          </tbody>
+        </table>
+
+        <div class="ds-subhead"><span class="ms">toggle_on</span>Variation B — row toggle</div>
+        <p class="ds-note">A second table variation where each row carries a <b>Toggle Switch</b> in its leading cell to enable/disable that record (e.g. campaign on/off). The toggle pairs with a status badge so the row's state is legible at a glance. Everything else inherits Variation A.</p>
+        <div class="ds-canvas">
+          <table class="c-table">
+            <thead>
+              <tr>
+                <th style="width:64px;">On / Off</th>
+                <th>Campaign</th>
+                <th>Type</th>
+                <th>Serving</th>
+                <th>Daily Budget</th>
+                <th>Spend <span class="ms">arrow_downward</span></th>
+                <th>ACoS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><button class="c-toggle is-on"><span class="c-toggle-knob"></span></button></td>
+                <td><a href="#" style="color:#1B69EE;font-weight:700;text-decoration:none;">SP - Auto - Loose - 24cm Frying…</a></td>
+                <td><span class="c-badge c-badge-sm c-badge-warning">SP</span></td>
+                <td><span class="c-status c-status-active"><span class="c-status-dot"></span>Delivering</span></td>
+                <td class="mono">₹5k</td>
+                <td class="mono">₹51.59k</td>
+                <td class="mono" style="color:#069745;">70.55%</td>
+              </tr>
+              <tr>
+                <td><button class="c-toggle is-on"><span class="c-toggle-knob"></span></button></td>
+                <td><a href="#" style="color:#1B69EE;font-weight:700;text-decoration:none;">SP - KW - Phrase - 24cm Frying…</a></td>
+                <td><span class="c-badge c-badge-sm c-badge-warning">SP</span></td>
+                <td><span class="c-status c-status-active"><span class="c-status-dot"></span>Delivering</span></td>
+                <td class="mono">₹4.54k</td>
+                <td class="mono">₹29.58k</td>
+                <td class="mono" style="color:#069745;">63.8%</td>
+              </tr>
+              <tr>
+                <td><button class="c-toggle"><span class="c-toggle-knob"></span></button></td>
+                <td><a href="#" style="color:#1B69EE;font-weight:700;text-decoration:none;">SP - KW - Phrase - Dosa Tawa…</a></td>
+                <td><span class="c-badge c-badge-sm c-badge-warning">SP</span></td>
+                <td><span class="c-status c-status-failed"><span class="c-status-dot"></span>Not Delivering</span></td>
+                <td class="mono">₹2.6k</td>
+                <td class="mono">₹18.94k</td>
+                <td class="mono" style="color:#C00814;">155.38%</td>
+              </tr>
+              <tr>
+                <td><button class="c-toggle"><span class="c-toggle-knob"></span></button></td>
+                <td><a href="#" style="color:#1B69EE;font-weight:700;text-decoration:none;">SD - VCPM - CAT - 24cm Frying…</a></td>
+                <td><span class="c-badge c-badge-sm c-badge-info">SD</span></td>
+                <td><span class="c-status c-status-pending"><span class="c-status-dot"></span>Paused</span></td>
+                <td class="mono">₹750</td>
+                <td class="mono">₹3.53k</td>
+                <td class="mono" style="color:#069745;">44.37%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-callout"><span class="ms">info</span><p><b>Behaviour:</b> toggling a row optimistically flips the switch and updates the serving badge (Delivering ⇆ Paused). A disabled toggle (<span class="ds-inline-code">.is-disabled</span>) indicates the row can't be changed (e.g. pending review).</p></div>
+      </section>
+
+      <!-- ===================== BADGES & STATUS ===================== -->
+      <section class="ds-section" id="badges">
+        <div class="ds-section-kicker">Component 06</div>
+        <h2>Badges &amp; Status</h2>
+        <p class="lead">Badges label state with a soft 50/100 fill + 600/700 text. Status indicators add a coloured dot for inline, at-a-glance state in lists and tables.</p>
+
+        <div class="ds-subhead"><span class="ms">sell</span>Badges — semantic &amp; sizes</div>
+        <div class="ds-canvas">
+          <div class="ds-canvas-col" style="gap:16px;">
+            <div class="ds-canvas-row">
+              <span class="c-badge c-badge-md c-badge-success"><span class="ms">check_circle</span>Success</span>
+              <span class="c-badge c-badge-md c-badge-warning"><span class="ms">schedule</span>Warning</span>
+              <span class="c-badge c-badge-md c-badge-error"><span class="ms">error</span>Error</span>
+              <span class="c-badge c-badge-md c-badge-info"><span class="ms">info</span>Info</span>
+              <span class="c-badge c-badge-md c-badge-neutral">Neutral</span>
+              <span class="c-badge c-badge-md c-badge-purple"><span class="ms">workspace_premium</span>Agency</span>
+            </div>
+            <div class="ds-canvas-row" style="align-items:center;">
+              <span class="c-badge c-badge-sm c-badge-info">Small</span>
+              <span class="c-badge c-badge-md c-badge-info">Medium</span>
+              <span class="c-badge c-badge-lg c-badge-info">Large</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">radio_button_checked</span>Status Indicators</div>
+        <div class="ds-canvas">
+          <div class="ds-canvas-row" style="gap:26px;">
+            <span class="c-status c-status-active"><span class="c-status-dot"></span>Active</span>
+            <span class="c-status c-status-pending"><span class="c-status-dot"></span>Pending</span>
+            <span class="c-status c-status-progress"><span class="c-status-dot"></span>In Progress</span>
+            <span class="c-status c-status-failed"><span class="c-status-dot"></span>Failed</span>
+            <span class="c-status c-status-completed"><span class="c-status-dot"></span>Completed</span>
+          </div>
+        </div>
+        <p class="ds-note">"In Progress" pulses its dot to signal live activity (syncing). All others are static. Pair the badge form for emphasis blocks, the dot form for dense rows.</p>
+      </section>
+
+      <!-- ===================== TABS ===================== -->
+      <section class="ds-section" id="tabs">
+        <div class="ds-section-kicker">Component 07</div>
+        <h2>Tabs</h2>
+        <p class="lead">Two tab styles: an <b>underline</b> tab bar for primary view switching (Summary / Funnel / Inventory) and a compact <b>segmented pill</b> group for in-card toggles.</p>
+        <div class="ds-canvas on-white">
+          <div class="ds-canvas-col" style="gap:24px;">
+            <div>
+              <div class="c-tabs">
+                <button class="c-tab is-active">Summary</button>
+                <button class="c-tab">Funnel</button>
+                <button class="c-tab">Performance</button>
+                <button class="c-tab" disabled>Inventory</button>
+              </div>
+            </div>
+            <div class="c-pill-tabs">
+              <button class="c-pill-tab is-active">Summary</button>
+              <button class="c-pill-tab">Funnel</button>
+            </div>
+          </div>
+        </div>
+        <table class="ds-table">
+          <thead><tr><th>State</th><th>Underline tab</th></tr></thead>
+          <tbody>
+            <tr><td><b>Default</b></td><td>Grey-600 label, transparent underline</td></tr>
+            <tr><td><b>Hover</b></td><td>Label shifts to primary-600</td></tr>
+            <tr><td><b>Active</b></td><td>primary-600 label + 2px primary-600 underline</td></tr>
+            <tr><td><b>Disabled</b></td><td>neutral-400 label, no pointer</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Component Design System — Patterns</title>
+<link rel="stylesheet" href="ds.css" />
+<link rel="stylesheet" href="ds-components.css" />
+</head>
+<body>
+<div class="ds-shell">
+  <nav class="ds-nav">
+    <div class="ds-nav-brand">
+      <div class="ds-nav-mark">N</div>
+      <div class="ds-nav-brand-text">New Component<small>Design System</small></div>
+    </div>
+    <div class="ds-nav-ver">v1.0 · SellerApp dashboard</div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Reference</div>
+      <a href="tokens.html#architecture"><span class="ms">data_object</span>Design Tokens</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Foundations</div>
+      <a href="index.html#overview"><span class="ms">deployed_code</span>Overview</a>
+      <a href="index.html#color"><span class="ms">palette</span>Color</a>
+      <a href="index.html#type"><span class="ms">text_fields</span>Typography</a>
+      <a href="index.html#spacing"><span class="ms">straighten</span>Spacing</a>
+      <a href="index.html#grid"><span class="ms">grid_view</span>Grid &amp; Layout</a>
+      <a href="index.html#elevation"><span class="ms">layers</span>Elevation</a>
+      <a href="index.html#radius"><span class="ms">rounded_corner</span>Radius</a>
+      <a href="index.html#icons"><span class="ms">interests</span>Iconography</a>
+      <a href="index.html#dataviz"><span class="ms">monitoring</span>Data Viz</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Components</div>
+      <a href="components.html#navigation"><span class="ms">menu</span>Navigation</a>
+      <a href="components.html#buttons"><span class="ms">smart_button</span>Buttons</a>
+      <a href="components.html#inputs"><span class="ms">edit_note</span>Inputs &amp; Forms</a>
+      <a href="components.html#cards"><span class="ms">dashboard</span>Cards</a>
+      <a href="components.html#tables"><span class="ms">table_rows</span>Tables</a>
+      <a href="components.html#badges"><span class="ms">sell</span>Badges &amp; Status</a>
+      <a href="components.html#tabs"><span class="ms">tab</span>Tabs</a>
+    </div>
+    <div class="ds-nav-group">
+      <div class="ds-nav-group-label">Patterns</div>
+      <a href="#charts" class="is-active"><span class="ms">bar_chart</span>Charts</a>
+      <a href="#modals"><span class="ms">web_asset</span>Modals</a>
+      <a href="#tooltips"><span class="ms">chat</span>Tooltips</a>
+      <a href="#toasts"><span class="ms">notifications</span>Notifications</a>
+      <a href="#empty"><span class="ms">inbox</span>Empty States</a>
+      <a href="#states"><span class="ms">sync</span>Sync &amp; No-Data</a>
+      <a href="#figma"><span class="ms">account_tree</span>Figma Hierarchy</a>
+    </div>
+  </nav>
+
+  <main class="ds-main">
+    <header class="ds-hero">
+      <div class="ds-hero-tag"><span class="ms" style="font-size:13px;">deployed_code</span> Patterns &amp; Delivery</div>
+      <h1>Patterns</h1>
+      <p>Composite patterns — overlays, feedback, empty &amp; loading states — plus the Figma-ready file structure and naming conventions that make this system production-grade.</p>
+    </header>
+
+    <div class="ds-body">
+
+      <!-- ===================== CHARTS ===================== -->
+      <section class="ds-section" id="charts">
+        <div class="ds-section-kicker">Pattern 01</div>
+        <h2>Charts</h2>
+        <p class="lead">Reusable chart components for the Overview and Funnel views. Each ships with Default / Hover / Selected / Empty / Loading. See <a href="index.html#dataviz" style="color:#1B69EE;font-weight:700;">Data Viz</a> for palette &amp; rules.</p>
+
+        <div class="ds-subhead"><span class="ms">bar_chart</span>KPI Strip + Comparison Bar Chart</div>
+        <p class="ds-note">The primary analytics component: a clickable KPI strip wired to a <b>grouped Current vs Previous bar chart</b>. Selecting a metric cell redraws the chart (data + Y-axis + title). Current bars use brand <span class="ds-inline-code">#084CC0</span>, Previous use <span class="ds-inline-code">#92BAFF</span>. Used on Ads Overview and Campaign Manager.</p>
+        <div class="ds-canvas on-white">
+          <div style="border:1px solid #E1E8EF;border-radius:16px;overflow:hidden;">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #E1E8EF;">
+              <div style="padding:16px 18px;border-right:1px solid #E1E8EF;background:#F8FAFF;box-shadow:inset 0 -3px 0 0 #1B69EE;">
+                <div style="font-size:13px;font-weight:600;color:#495057;display:flex;justify-content:space-between;">Ad Spend<span class="ms" style="font-size:16px;color:#ADB5BD;">arrow_outward</span></div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px;"><span style="font-size:22px;font-weight:800;letter-spacing:-0.4px;">₹200.94K</span><span style="font-size:12px;font-weight:700;color:#069745;display:inline-flex;align-items:center;"><span class="ms" style="font-size:14px;">arrow_upward</span>74.62%</span></div>
+                <div style="font-size:11px;color:#ADB5BD;margin-top:6px;">Compared to Apr 14 – Apr 27: ₹115.07K</div>
+              </div>
+              <div style="padding:16px 18px;border-right:1px solid #E1E8EF;">
+                <div style="font-size:13px;font-weight:600;color:#495057;display:flex;justify-content:space-between;">Impressions<span class="ms" style="font-size:16px;color:#ADB5BD;">arrow_outward</span></div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px;"><span style="font-size:22px;font-weight:800;letter-spacing:-0.4px;">4.67M</span><span style="font-size:12px;font-weight:700;color:#069745;display:inline-flex;align-items:center;"><span class="ms" style="font-size:14px;">arrow_upward</span>116.72%</span></div>
+                <div style="font-size:11px;color:#ADB5BD;margin-top:6px;">Compared to Apr 14 – Apr 27: 2.15M</div>
+              </div>
+              <div style="padding:16px 18px;border-right:1px solid #E1E8EF;">
+                <div style="font-size:13px;font-weight:600;color:#495057;display:flex;justify-content:space-between;">ACoS<span class="ms" style="font-size:16px;color:#ADB5BD;">arrow_outward</span></div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px;"><span style="font-size:22px;font-weight:800;letter-spacing:-0.4px;">44.15%</span><span style="font-size:12px;font-weight:700;color:#C00814;display:inline-flex;align-items:center;"><span class="ms" style="font-size:14px;">arrow_downward</span>27.02%</span></div>
+                <div style="font-size:11px;color:#ADB5BD;margin-top:6px;">Compared to Apr 14 – Apr 27: 60.49%</div>
+              </div>
+              <div style="padding:16px 18px;">
+                <div style="font-size:13px;font-weight:600;color:#495057;display:flex;justify-content:space-between;">Ad Revenue<span class="ms" style="font-size:16px;color:#ADB5BD;">arrow_outward</span></div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px;"><span style="font-size:22px;font-weight:800;letter-spacing:-0.4px;">₹455.18K</span><span style="font-size:12px;font-weight:700;color:#069745;display:inline-flex;align-items:center;"><span class="ms" style="font-size:14px;">arrow_upward</span>139.29%</span></div>
+                <div style="font-size:11px;color:#ADB5BD;margin-top:6px;">Compared to Apr 14 – Apr 27: ₹190.22K</div>
+              </div>
+            </div>
+            <div style="padding:18px 22px 14px;">
+              <div style="display:flex;gap:22px;justify-content:center;margin:4px 0 8px;font-size:12px;color:#495057;font-weight:600;">
+                <span style="display:inline-flex;align-items:center;gap:7px;"><i style="width:10px;height:10px;border-radius:50%;background:#084CC0;display:inline-block;"></i>Current</span>
+                <span style="display:inline-flex;align-items:center;gap:7px;"><i style="width:10px;height:10px;border-radius:50%;background:#92BAFF;display:inline-block;"></i>Previous</span>
+              </div>
+              <svg viewBox="0 0 760 220" style="width:100%;height:200px;display:block;">
+                <line x1="36" y1="20" x2="752" y2="20" stroke="#EEF1F4"/><line x1="36" y1="70" x2="752" y2="70" stroke="#EEF1F4"/><line x1="36" y1="120" x2="752" y2="120" stroke="#EEF1F4"/><line x1="36" y1="170" x2="752" y2="170" stroke="#EEF1F4"/>
+                <text x="28" y="24" text-anchor="end" font-size="9" fill="#ADB5BD" font-family="Nunito">40K</text>
+                <text x="28" y="74" text-anchor="end" font-size="9" fill="#ADB5BD" font-family="Nunito">30K</text>
+                <text x="28" y="124" text-anchor="end" font-size="9" fill="#ADB5BD" font-family="Nunito">20K</text>
+                <text x="28" y="174" text-anchor="end" font-size="9" fill="#ADB5BD" font-family="Nunito">10K</text>
+                <g>
+                  <rect x="52" y="135" width="13" height="35" rx="3" fill="#084CC0"/><rect x="68" y="142" width="13" height="28" rx="3" fill="#92BAFF"/>
+                  <rect x="112" y="138" width="13" height="32" rx="3" fill="#084CC0"/><rect x="128" y="143" width="13" height="27" rx="3" fill="#92BAFF"/>
+                  <rect x="172" y="120" width="13" height="50" rx="3" fill="#084CC0"/><rect x="188" y="125" width="13" height="45" rx="3" fill="#92BAFF"/>
+                  <rect x="232" y="108" width="13" height="62" rx="3" fill="#084CC0"/><rect x="248" y="110" width="13" height="60" rx="3" fill="#92BAFF"/>
+                  <rect x="292" y="115" width="13" height="55" rx="3" fill="#084CC0"/><rect x="308" y="105" width="13" height="65" rx="3" fill="#92BAFF"/>
+                  <rect x="352" y="138" width="13" height="32" rx="3" fill="#084CC0"/><rect x="368" y="130" width="13" height="40" rx="3" fill="#92BAFF"/>
+                  <rect x="412" y="133" width="13" height="37" rx="3" fill="#084CC0"/><rect x="428" y="131" width="13" height="39" rx="3" fill="#92BAFF"/>
+                  <rect x="472" y="125" width="13" height="45" rx="3" fill="#084CC0"/><rect x="488" y="129" width="13" height="41" rx="3" fill="#92BAFF"/>
+                  <rect x="532" y="74" width="13" height="96" rx="3" fill="#084CC0"/><rect x="548" y="130" width="13" height="40" rx="3" fill="#92BAFF"/>
+                  <rect x="592" y="56" width="13" height="114" rx="3" fill="#084CC0"/><rect x="608" y="128" width="13" height="42" rx="3" fill="#92BAFF"/>
+                  <rect x="652" y="40" width="13" height="130" rx="3" fill="#084CC0"/><rect x="668" y="132" width="13" height="38" rx="3" fill="#92BAFF"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="ds-callout"><span class="ms">sync_alt</span><p><b>Interaction:</b> the active cell shows the inset blue underline + <span class="ds-inline-code">#F8FAFF</span> fill; clicking another cell re-keys the chart's series, Y-axis formatter, and title. "Show Previous Trends" toggles the Previous (light-blue) bars and their legend item.</p></div>
+
+        <div class="ds-subhead"><span class="ms">filter_alt</span>Conversion Funnel</div>
+        <div class="ds-canvas on-white">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:8px;">
+            <div><div style="font-size:13px;color:#6C757D;">Ad spend</div><div style="font-size:22px;font-weight:800;">₹282.73k</div></div>
+            <div><div style="font-size:13px;color:#6C757D;">Impressions</div><div style="font-size:22px;font-weight:800;">5.65m</div></div>
+            <div><div style="font-size:13px;color:#6C757D;">Clicks</div><div style="font-size:22px;font-weight:800;">8.68k</div></div>
+            <div><div style="font-size:13px;color:#6C757D;">Orders</div><div style="font-size:22px;font-weight:800;">227</div></div>
+          </div>
+          <svg viewBox="0 0 1200 220" preserveAspectRatio="none" style="width:100%;height:180px;display:block;">
+            <rect x="0" y="20" width="252" height="200" fill="#A6C8FA"/><polygon points="252,20 300,70 300,220 252,220" fill="#0B57D0"/>
+            <rect x="300" y="70" width="252" height="150" fill="#A6C8FA"/><polygon points="552,70 600,100 600,220 552,220" fill="#0B57D0"/>
+            <rect x="600" y="100" width="252" height="120" fill="#A6C8FA"/><polygon points="852,100 900,160 900,220 852,220" fill="#0B57D0"/>
+            <rect x="900" y="160" width="300" height="60" fill="#A6C8FA"/>
+          </svg>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;">
+            <div></div>
+            <div><div style="font-size:13px;color:#495057;margin-bottom:8px;">Impressions → clicks</div><span class="c-badge c-badge-md c-badge-success"><span class="ms">arrow_upward</span>8.78%</span></div>
+            <div><div style="font-size:13px;color:#495057;margin-bottom:8px;">Clicks → orders</div><span class="c-badge c-badge-md c-badge-error"><span class="ms">arrow_downward</span>5.58%</span></div>
+            <div></div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">stacked_line_chart</span>Multi-series line (TOF / MOF / BOF)</div>
+        <div class="ds-canvas on-white">
+          <svg viewBox="0 0 1000 300" style="width:100%;height:240px;display:block;">
+            <line x1="70" y1="32" x2="930" y2="32" stroke="#EEF1F4"/><line x1="70" y1="98" x2="930" y2="98" stroke="#EEF1F4"/><line x1="70" y1="164" x2="930" y2="164" stroke="#EEF1F4"/><line x1="70" y1="230" x2="930" y2="230" stroke="#EEF1F4"/>
+            <polyline fill="none" stroke="#9A6FE0" stroke-width="2.5" stroke-linejoin="round" points="70,110 136,96 202,120 268,70 334,86 400,100 466,120 532,140 598,150 664,160 730,180 796,210 862,225 928,200"/>
+            <polyline fill="none" stroke="#F5B73D" stroke-width="2.5" stroke-linejoin="round" points="70,180 136,182 202,176 268,130 334,150 400,160 466,180 532,210 598,215 664,216 730,150 796,250 862,258 928,259"/>
+            <polyline fill="none" stroke="#EE6B6B" stroke-width="2.5" stroke-linejoin="round" points="70,190 136,192 202,194 268,188 334,190 400,210 466,215 532,210 598,212 664,210 730,205 796,200 862,215 928,258"/>
+          </svg>
+          <div style="display:flex;gap:20px;justify-content:center;margin-top:6px;font-size:12px;color:#495057;">
+            <span style="display:inline-flex;align-items:center;gap:7px;"><span style="width:16px;height:4px;border-radius:2px;background:#9A6FE0;"></span>Impressions</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;"><span style="width:16px;height:4px;border-radius:2px;background:#F5B73D;"></span>Invalid Impressions</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;"><span style="width:16px;height:4px;border-radius:2px;background:#EE6B6B;"></span>TOS Impression Share</span>
+          </div>
+        </div>
+        <p class="ds-note">Dual-axis: left axis scales the primary series, right axis the comparison series. Legends sit centered below, swatches are 16×4px rounded bars matching stroke colour.</p>
+      </section>
+
+      <!-- ===================== MODALS ===================== -->
+      <section class="ds-section" id="modals">
+        <div class="ds-section-kicker">Pattern 02</div>
+        <h2>Modals</h2>
+        <p class="lead">Dialogs sit on a <span class="ds-inline-code">rgba(7,18,36,.45)</span> scrim with a 16px-radius surface and XL shadow. Three sizes plus semantic confirmation / success / warning variants.</p>
+
+        <div class="ds-grid-2" style="align-items:start;">
+          <div>
+            <div class="ds-specimen-label" style="margin-bottom:10px;">Medium · standard</div>
+            <div class="c-modal-scrim">
+              <div class="c-modal c-modal-md">
+                <div class="c-modal-head"><div class="c-modal-title">Connect marketplace</div><span class="ms c-modal-x">close</span></div>
+                <div class="c-modal-body">Authorise SellerApp to read your Amazon Ads &amp; orders data. You can revoke access anytime from Settings.</div>
+                <div class="c-modal-foot"><button class="c-btn c-btn-tertiary c-btn-md">Cancel</button><button class="c-btn c-btn-primary c-btn-md">Authorise</button></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="ds-specimen-label" style="margin-bottom:10px;">Confirmation · destructive</div>
+            <div class="c-modal-scrim">
+              <div class="c-modal c-modal-sm">
+                <div class="c-modal-body" style="padding-top:22px;text-align:center;">
+                  <div class="c-modal-hero-icon" style="background:#FFF0F0;color:#D1242F;margin-left:auto;margin-right:auto;"><span class="ms">delete</span></div>
+                  <div class="c-modal-title" style="margin-bottom:6px;">Disconnect Asai Cookware?</div>
+                  <div>This stops all syncing and pauses live campaigns. This can't be undone.</div>
+                </div>
+                <div class="c-modal-foot" style="justify-content:center;"><button class="c-btn c-btn-tertiary c-btn-md">Keep</button><button class="c-btn c-btn-destructive c-btn-md">Disconnect</button></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="ds-specimen-label" style="margin-bottom:10px;">Success</div>
+            <div class="c-modal-scrim">
+              <div class="c-modal c-modal-sm">
+                <div class="c-modal-body" style="padding-top:22px;text-align:center;">
+                  <div class="c-modal-hero-icon" style="background:#E3FCEE;color:#069745;margin-left:auto;margin-right:auto;"><span class="ms ms-f">check_circle</span></div>
+                  <div class="c-modal-title" style="margin-bottom:6px;">You're live!</div>
+                  <div>Asai Cookware is now syncing. First insights arrive in ~30 minutes.</div>
+                </div>
+                <div class="c-modal-foot" style="justify-content:center;"><button class="c-btn c-btn-primary c-btn-md">View dashboard</button></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="ds-specimen-label" style="margin-bottom:10px;">Warning</div>
+            <div class="c-modal-scrim">
+              <div class="c-modal c-modal-sm">
+                <div class="c-modal-body" style="padding-top:22px;text-align:center;">
+                  <div class="c-modal-hero-icon" style="background:#FFF8EB;color:#C08308;margin-left:auto;margin-right:auto;"><span class="ms">warning</span></div>
+                  <div class="c-modal-title" style="margin-bottom:6px;">Budget nearly spent</div>
+                  <div>This campaign has used 92% of today's budget. Raise it to stay live.</div>
+                </div>
+                <div class="c-modal-foot" style="justify-content:center;"><button class="c-btn c-btn-tertiary c-btn-md">Later</button><button class="c-btn c-btn-primary c-btn-md">Adjust budget</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ds-note">Sizes: <b>Small 340px</b> (confirmations) · <b>Medium 460px</b> (forms) · <b>Large 600px</b> (multi-step / data). Footer always right-aligns actions with the primary on the right; centered for single-action dialogs.</p>
+      </section>
+
+      <!-- ===================== TOOLTIPS ===================== -->
+      <section class="ds-section" id="tooltips">
+        <div class="ds-section-kicker">Pattern 03</div>
+        <h2>Tooltips</h2>
+        <p class="lead">Dark <span class="ds-inline-code">#010715</span> bubbles with a directional arrow, 12px copy, 8px radius. Four placements. Used for icon buttons, truncated text, and metric definitions.</p>
+        <div class="ds-canvas" style="padding:64px;">
+          <div class="ds-canvas-row" style="gap:60px;justify-content:center;">
+            <div class="c-tip"><button class="c-btn c-btn-tertiary c-btn-md c-btn-icon"><span class="ms">info</span></button><div class="c-tip-bubble c-tip-top">Top placement</div></div>
+            <div class="c-tip"><button class="c-btn c-btn-tertiary c-btn-md c-btn-icon"><span class="ms">info</span></button><div class="c-tip-bubble c-tip-bottom">Bottom placement</div></div>
+            <div class="c-tip"><button class="c-btn c-btn-tertiary c-btn-md c-btn-icon"><span class="ms">info</span></button><div class="c-tip-bubble c-tip-left">Left placement</div></div>
+            <div class="c-tip"><button class="c-btn c-btn-tertiary c-btn-md c-btn-icon"><span class="ms">info</span></button><div class="c-tip-bubble c-tip-right">Right placement</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TOASTS ===================== -->
+      <section class="ds-section" id="toasts">
+        <div class="ds-section-kicker">Pattern 04</div>
+        <h2>Notifications / Toasts</h2>
+        <p class="lead">Transient feedback, top-right. White surface, 4px coloured left border keyed to the semantic family, LG shadow, auto-dismiss with a manual close.</p>
+        <div class="ds-canvas">
+          <div class="ds-canvas-col" style="gap:14px;max-width:400px;">
+            <div class="c-toast c-toast-success"><span class="ms ms-f c-toast-icon">check_circle</span><div><div class="c-toast-title">Campaign launched</div><div class="c-toast-body">Sponsored Products is now live on Amazon IN.</div></div><span class="ms c-toast-close">close</span></div>
+            <div class="c-toast c-toast-warning"><span class="ms c-toast-icon">warning</span><div><div class="c-toast-title">Budget at 92%</div><div class="c-toast-body">Today's spend is nearly capped.</div></div><span class="ms c-toast-close">close</span></div>
+            <div class="c-toast c-toast-error"><span class="ms c-toast-icon">error</span><div><div class="c-toast-title">Sync failed</div><div class="c-toast-body">Couldn't reach Amazon Ads API. Retrying…</div></div><span class="ms c-toast-close">close</span></div>
+            <div class="c-toast c-toast-info"><span class="ms c-toast-icon">info</span><div><div class="c-toast-title">New insight ready</div><div class="c-toast-body">3 bid opportunities found this week.</div></div><span class="ms c-toast-close">close</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== EMPTY STATES ===================== -->
+      <section class="ds-section" id="empty">
+        <div class="ds-section-kicker">Pattern 05</div>
+        <h2>Empty States</h2>
+        <p class="lead">Calm, helpful, action-oriented. A soft icon tile, a short title, one sentence of guidance, and a single primary action.</p>
+        <div class="ds-grid-2">
+          <div class="ds-canvas on-white"><div class="c-empty"><div class="c-empty-art"><span class="ms">inbox</span></div><div class="c-empty-title">No data for this range</div><div class="c-empty-body">There's no ad activity between May 18–31. Try a wider date range.</div><button class="c-btn c-btn-tertiary c-btn-md">Reset range</button></div></div>
+          <div class="ds-canvas on-white"><div class="c-empty"><div class="c-empty-art"><span class="ms">search_off</span></div><div class="c-empty-title">No results for "kettle"</div><div class="c-empty-body">No brands match your search. Check spelling or clear filters.</div><button class="c-btn c-btn-tertiary c-btn-md">Clear search</button></div></div>
+          <div class="ds-canvas on-white"><div class="c-empty"><div class="c-empty-art" style="background:#EBF2FF;border-color:#C1D8FF;"><span class="ms" style="color:#1B69EE;">rocket_launch</span></div><div class="c-empty-title">Launch your first campaign</div><div class="c-empty-body">Connect a marketplace to start tracking ads, orders and inventory in one place.</div><button class="c-btn c-btn-primary c-btn-md"><span class="ms">add</span>Connect marketplace</button></div></div>
+          <div class="ds-canvas on-white"><div class="c-empty"><div class="c-empty-art" style="background:#FFF0F0;border-color:#FFE0E0;"><span class="ms" style="color:#D1242F;">cloud_off</span></div><div class="c-empty-title">Something went wrong</div><div class="c-empty-body">We couldn't load this view. It's on us — please try again.</div><button class="c-btn c-btn-tertiary c-btn-md"><span class="ms">refresh</span>Retry</button></div></div>
+        </div>
+      </section>
+
+      <!-- ===================== SYNC & NO-DATA STATES ===================== -->
+      <section class="ds-section" id="states">
+        <div class="ds-section-kicker">Pattern 06</div>
+        <h2>Sync &amp; No-Data States</h2>
+        <p class="lead">Every surface that can be empty resolves to one of three states — <b>Syncing</b> (data importing), <b>Connected · awaiting data</b> (live but nothing yet), or <b>Live</b>. A page-level banner is the single source of truth; cards stay quiet and adopt the matching treatment.</p>
+
+        <div class="ds-subhead"><span class="ms">sync</span>Syncing — skeleton</div>
+        <p class="ds-note">Shown the moment an account connects and enters import. The KPI strip and chart become shimmer skeletons; one banner + one inline progress pill explain the wait. No zeros, no icons that collapse the layout.</p>
+        <div class="ds-canvas on-white">
+          <div style="display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E1E8EF;border-left:4px solid #1B69EE;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+            <span style="width:32px;height:32px;border-radius:50%;background:#EBF2FF;color:#1B69EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="ms ms-f">sync</span></span>
+            <div><div style="font-size:15px;font-weight:800;color:#010715;margin-bottom:3px;">Syncing your account</div><div style="font-size:13px;color:#6C757D;line-height:1.5;">We're importing your last 60 days of Amazon Ads data. Charts will fill in automatically the moment it lands — no need to refresh.</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #E1E8EF;border-radius:16px;overflow:hidden;margin-bottom:16px;">
+            <div style="padding:18px 20px;border-right:1px solid #E1E8EF;"><div style="font-size:13px;font-weight:600;color:#495057;margin-bottom:14px;">Ad Spend</div><div class="c-skel" style="height:18px;width:70%;margin-bottom:12px;"></div><div class="c-skel" style="height:10px;width:45%;"></div></div>
+            <div style="padding:18px 20px;border-right:1px solid #E1E8EF;"><div style="font-size:13px;font-weight:600;color:#495057;margin-bottom:14px;">ACoS</div><div class="c-skel" style="height:18px;width:70%;margin-bottom:12px;"></div><div class="c-skel" style="height:10px;width:45%;"></div></div>
+            <div style="padding:18px 20px;border-right:1px solid #E1E8EF;"><div style="font-size:13px;font-weight:600;color:#495057;margin-bottom:14px;">Ad Revenue</div><div class="c-skel" style="height:18px;width:70%;margin-bottom:12px;"></div><div class="c-skel" style="height:10px;width:45%;"></div></div>
+            <div style="padding:18px 20px;"><div style="font-size:13px;font-weight:600;color:#495057;margin-bottom:14px;">CPC</div><div class="c-skel" style="height:18px;width:70%;margin-bottom:12px;"></div><div class="c-skel" style="height:10px;width:45%;"></div></div>
+          </div>
+          <div style="position:relative;background:#fff;border:1px solid #E1E8EF;border-radius:16px;padding:22px 24px;overflow:hidden;">
+            <div style="position:absolute;top:0;left:0;height:3px;width:60%;background:#1B69EE;border-radius:0 3px 3px 0;"></div>
+            <div style="display:flex;align-items:flex-end;gap:16px;height:150px;">
+              <div class="c-skel" style="flex:1;height:60%;border-radius:8px 8px 0 0;"></div><div class="c-skel" style="flex:1;height:42%;border-radius:8px 8px 0 0;"></div><div class="c-skel" style="flex:1;height:78%;border-radius:8px 8px 0 0;"></div><div class="c-skel" style="flex:1;height:50%;border-radius:8px 8px 0 0;"></div><div class="c-skel" style="flex:1;height:92%;border-radius:8px 8px 0 0;"></div><div class="c-skel" style="flex:1;height:70%;border-radius:8px 8px 0 0;"></div><div class="c-skel" style="flex:1;height:100%;border-radius:8px 8px 0 0;"></div><div class="c-skel" style="flex:1;height:64%;border-radius:8px 8px 0 0;"></div>
+            </div>
+            <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #E1E8EF;border-radius:999px;padding:8px 16px;font-size:13px;color:#6C757D;font-weight:600;box-shadow:0 4px 14px rgba(4,46,80,0.08);"><span style="width:10px;height:10px;border-radius:50%;background:#1B69EE;"></span>Pulling your last 60 days — this can take a few minutes</div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">check_circle</span>Connected · awaiting data — example treatment</div>
+        <p class="ds-note">Account is live but no impressions yet. Celebrate the clean state with a green "You're all set" banner (owns the single CTA), then show <b>faded example values</b> tagged <span class="ds-inline-code">e.g.</span> with ghosted sample mini-charts — never real zeros. Comparison lines are dropped entirely.</p>
+        <div class="ds-canvas on-white">
+          <div style="display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E1E8EF;border-left:4px solid #0AB253;border-radius:12px;padding:16px 20px;margin-bottom:16px;">
+            <span style="width:32px;height:32px;border-radius:50%;background:#E3FCEE;color:#069745;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="ms ms-f">check_circle</span></span>
+            <div><div style="font-size:15px;font-weight:800;color:#010715;margin-bottom:3px;">You're all set</div><div style="font-size:13px;color:#6C757D;line-height:1.5;margin-bottom:12px;">Everything is connected and live. Performance data appears here within 24 hours of your first ad impressions. The numbers below are examples so you know what each metric means.</div><div style="display:flex;gap:10px;"><button class="c-btn c-btn-primary c-btn-sm">Track a product<span class="ms">arrow_outward</span></button><button class="c-btn c-btn-tertiary c-btn-sm">Refresh now</button></div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #E1E8EF;border-radius:16px;overflow:hidden;">
+            <div style="padding:18px 20px;border-right:1px solid #E1E8EF;"><div style="font-size:13px;font-weight:600;color:#495057;margin-bottom:10px;">Ad Spend</div><div style="display:flex;align-items:baseline;gap:6px;"><span style="font-size:22px;font-weight:800;color:#ADB5BD;">₹4,820</span><span style="font-size:10px;font-weight:700;color:#6C757D;background:#F0F2F4;padding:1px 6px;border-radius:999px;">e.g.</span></div><svg viewBox="0 0 200 40" style="width:100%;height:34px;margin-top:8px;"><polyline fill="none" stroke="#F2B57D" stroke-width="2" points="0,30 30,26 60,28 90,20 120,22 150,14 180,12 200,8"/></svg><div style="font-size:11px;color:#ADB5BD;margin-top:2px;">Example — awaiting your data</div></div>
+            <div style="padding:18px 20px;border-right:1px solid #E1E8EF;"><div style="font-size:13px;font-weight:600;color:#495057;margin-bottom:10px;">ACoS</div><div style="display:flex;align-items:baseline;gap:6px;"><span style="font-size:22px;font-weight:800;color:#ADB5BD;">18.4%</span><span style="font-size:10px;font-weight:700;color:#6C757D;background:#F0F2F4;padding:1px 6px;border-radius:999px;">e.g.</span></div><svg viewBox="0 0 200 40" style="width:100%;height:34px;margin-top:8px;"><polyline fill="none" stroke="#E0A0E8" stroke-width="2" points="0,28 30,26 60,24 90,20 120,22 150,14 180,16 200,10"/></svg><div style="font-size:11px;color:#ADB5BD;margin-top:2px;">Example — awaiting your data</div></div>
+            <div style="padding:18px 20px;border-right:1px solid #E1E8EF;"><div style="font-size:13px;font-weight:600;color:#495057;margin-bottom:10px;">Ad Revenue</div><div style="display:flex;align-items:baseline;gap:6px;"><span style="font-size:22px;font-weight:800;color:#ADB5BD;">₹26,180</span><span style="font-size:10px;font-weight:700;color:#6C757D;background:#F0F2F4;padding:1px 6px;border-radius:999px;">e.g.</span></div><svg viewBox="0 0 200 40" style="width:100%;height:34px;margin-top:8px;"><polyline fill="none" stroke="#92BAFF" stroke-width="2" points="0,30 30,28 60,26 90,24 120,20 150,16 180,12 200,8"/></svg><div style="font-size:11px;color:#ADB5BD;margin-top:2px;">Example — awaiting your data</div></div>
+            <div style="padding:18px 20px;"><div style="font-size:13px;font-weight:600;color:#495057;margin-bottom:10px;">CPC</div><div style="display:flex;align-items:baseline;gap:6px;"><span style="font-size:22px;font-weight:800;color:#ADB5BD;">₹12.40</span><span style="font-size:10px;font-weight:700;color:#6C757D;background:#F0F2F4;padding:1px 6px;border-radius:999px;">e.g.</span></div><svg viewBox="0 0 200 40" style="width:100%;height:34px;margin-top:8px;"><polyline fill="none" stroke="#EE8C8C" stroke-width="2" points="0,20 30,22 60,18 90,24 120,20 150,22 180,16 200,18"/></svg><div style="font-size:11px;color:#ADB5BD;margin-top:2px;">Example — awaiting your data</div></div>
+          </div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">rule</span>No-data design rules</div>
+        <table class="ds-table">
+          <thead><tr><th>#</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>One banner explains the state</b> — cards stay quiet and never repeat the explanation.</td></tr>
+            <tr><td>2</td><td><b>Never render meaningless zeros.</b> Use shimmer, em-dash + "No activity yet", or a faded "e.g." example. Drop the comparison line when there's no prior period.</td></tr>
+            <tr><td>3</td><td><b>Preserve the populated layout's shape</b> — a card with a mini-chart keeps that area filled (shimmer / dashed baseline / ghost sample), never a collapsing icon.</td></tr>
+            <tr><td>4</td><td><b>Every empty surface earns its space</b> — it must inform, teach, or drive action. Otherwise it shouldn't render.</td></tr>
+            <tr><td>5</td><td><b>One CTA per page, not per card.</b> The banner owns the primary action.</td></tr>
+            <tr><td>6</td><td><b>Empty isn't always bad</b> — celebrate clean states ("You're all clear ✓"), don't show sad-folder copy for a successful empty.</td></tr>
+            <tr><td>7</td><td><b>Empty tables get one focal message</b> — center one message + CTA and deemphasize headers; if rows exist but cells are zero, use em-dash and let row identity carry the page.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===================== FIGMA HIERARCHY ===================== -->
+      <section class="ds-section" id="figma">
+        <div class="ds-section-kicker">Delivery</div>
+        <h2>Figma-Ready Hierarchy</h2>
+        <p class="lead">How to organise this system in Figma — file pages, token structure, component naming, and variant properties — so it maps 1:1 to the documentation here.</p>
+
+        <div class="ds-subhead"><span class="ms">account_tree</span>File &amp; Page Structure</div>
+        <div class="ds-canvas on-white" style="font-family:'SF Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.95;color:#495057;">
+          <div>📄 <b style="font-family:var(--font-primary);color:#010715;">New Component Design System</b></div>
+          <div style="padding-left:18px;">├─ 🎨 <b style="font-family:var(--font-primary);color:#1B69EE;">00 · Cover</b></div>
+          <div style="padding-left:18px;">├─ 🧱 <b style="font-family:var(--font-primary);color:#1B69EE;">01 · Foundations</b> — Color · Type · Spacing · Grid · Elevation · Radius · Icons</div>
+          <div style="padding-left:18px;">├─ 📊 <b style="font-family:var(--font-primary);color:#1B69EE;">02 · Data Viz</b> — Palette · Bar · Line · KPI · Legends · States</div>
+          <div style="padding-left:18px;">├─ 🧩 <b style="font-family:var(--font-primary);color:#1B69EE;">03 · Components</b> — Nav · Buttons · Inputs · Cards · Tables · Badges · Tabs</div>
+          <div style="padding-left:18px;">├─ 🪟 <b style="font-family:var(--font-primary);color:#1B69EE;">04 · Patterns</b> — Modals · Tooltips · Toasts · Empty · Loading</div>
+          <div style="padding-left:18px;">└─ 📦 <b style="font-family:var(--font-primary);color:#1B69EE;">05 · Templates</b> — Dashboard · Onboarding · Agency</div>
+        </div>
+
+        <div class="ds-subhead"><span class="ms">data_object</span>Token Naming</div>
+        <table class="ds-table">
+          <thead><tr><th>Group</th><th>Pattern</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Color</td><td class="mono">color/{family}/{step}</td><td class="mono">color/primary/600</td></tr>
+            <tr><td>Semantic alias</td><td class="mono">color/{role}/{prop}</td><td class="mono">color/action/default → primary/600</td></tr>
+            <tr><td>Type</td><td class="mono">type/{style}</td><td class="mono">type/h1, type/body-m</td></tr>
+            <tr><td>Spacing</td><td class="mono">space/{value}</td><td class="mono">space/16, space/24</td></tr>
+            <tr><td>Radius</td><td class="mono">radius/{size}</td><td class="mono">radius/lg, radius/full</td></tr>
+            <tr><td>Elevation</td><td class="mono">shadow/{size}</td><td class="mono">shadow/md, shadow/xl</td></tr>
+          </tbody>
+        </table>
+
+        <div class="ds-subhead"><span class="ms">tune</span>Component &amp; Variant Properties</div>
+        <table class="ds-table">
+          <thead><tr><th>Component</th><th>Variant properties</th></tr></thead>
+          <tbody>
+            <tr><td><b>Button</b></td><td class="mono">variant={Primary,Secondary,Tertiary,Ghost,Destructive} · size={S,M,L} · state={Default,Hover,Pressed,Focus,Disabled,Loading} · icon={None,Left,Right,Only}</td></tr>
+            <tr><td><b>Input</b></td><td class="mono">type={Text,Search,Select,Date,Tag} · size={S,M,L} · state={Empty,Filled,Focus,Error,Success,Disabled}</td></tr>
+            <tr><td><b>Badge</b></td><td class="mono">tone={Success,Warning,Error,Info,Neutral,Purple} · size={S,M,L} · icon={Boolean}</td></tr>
+            <tr><td><b>Status</b></td><td class="mono">state={Active,Pending,InProgress,Failed,Completed}</td></tr>
+            <tr><td><b>KPI Card</b></td><td class="mono">state={Default,Active} · trend={Up,Down,Flat} · accent={Blue,Green,Amber,Purple}</td></tr>
+            <tr><td><b>Summary Card</b></td><td class="mono">interaction={Clickable,Static} · cell-state={Default,Hover,Active} · trend={Up,Down,Flat}</td></tr>
+            <tr><td><b>Feature / Use-case Card</b></td><td class="mono">type={Feature,UseCase} · state={Default,Hover} · link={Boolean}</td></tr>
+            <tr><td><b>Tab</b></td><td class="mono">style={Underline,Pill} · state={Default,Hover,Active,Disabled}</td></tr>
+            <tr><td><b>Modal</b></td><td class="mono">size={S,M,L} · kind={Standard,Confirm,Success,Warning}</td></tr>
+            <tr><td><b>Toast</b></td><td class="mono">tone={Success,Warning,Error,Info}</td></tr>
+            <tr><td><b>Sidebar Nav</b></td><td class="mono">state={Collapsed,Expanded} · item={Default,Hover,Active,Nested}</td></tr>
+          </tbody>
+        </table>
+
+        <div class="ds-subhead"><span class="ms">hub</span>Component Relationships</div>
+        <div class="ds-callout"><span class="ms">account_tree</span><p><b>Atomic → composite:</b> Badge, Status, Avatar and Icon Button are atoms consumed by Table rows, KPI cards and Toolbars. The <b>KPI Card</b> composes Trend Indicator + Icon + accent token. The <b>Data Table</b> composes Checkbox + Status + Avatar + Icon Button. Modals and Toasts compose Buttons + Icons. Keep atoms as published main components and instance them everywhere — never detach.</p></div>
+
+        <div class="ds-subhead"><span class="ms">checklist</span>Component Inventory Audit</div>
+        <table class="ds-table">
+          <thead><tr><th>Screen scanned</th><th>Unique components surfaced</th></tr></thead>
+          <tbody>
+            <tr><td>Signup / Co-brand</td><td>Input, Button, Divider, Benefit list, Chip, Logo lockup</td></tr>
+            <tr><td>Onboarding (quick step)</td><td>Vertical stepper, Accordion step, Chip group, Select, Textarea, CTA row</td></tr>
+            <tr><td>Marketplace Summary</td><td>KPI card, Summary chart card, Bar chart, Tabs, Date range</td></tr>
+            <tr><td>Ads &amp; Sales Overview</td><td>White header band, Store pill, Embedded KPI strip, Comparison bar chart, Pill tabs</td></tr>
+            <tr><td>Funnel view</td><td>Funnel chart, Stage stat, Conversion badge, Multi-series line, Legend</td></tr>
+            <tr><td>Agency dashboard</td><td>Stat card, Data table, Grid card, Search, View toggle, Filter button, Pills, Avatar</td></tr>
+            <tr><td>Global chrome</td><td>Sidebar rail, Top bar, Market switcher popover, Hover tooltip, Tweaks panel</td></tr>
+          </tbody>
+        </table>
+        <div class="ds-callout" style="background:var(--success-50);border-color:#A7E8C2;"><span class="ms" style="color:#069745;">verified</span><p><b>Result:</b> 40+ reusable components across 7 screen families, each documented with anatomy, states, variants and sizes — a complete enterprise system, not just tokens.</p></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>
